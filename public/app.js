@@ -2,8 +2,8 @@
   'use strict';
 
   // HW4: subscriptions now live in Cloudflare D1 behind the Worker (ADR-002).
-  // Paste your deployed Worker URL here after `npx wrangler deploy`.
-  const deployedApi = 'https://mgt3745-hw4.mgt3745-hw4-giancarlo.workers.dev';
+  // DDR-004: GitHub Pages and other static previews must use the final Worker, not HW4.
+  const deployedApi = 'https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev';
   // Use the local Worker when this page is opened from Live Server.
   // Codespaces forwards each port to its own https://...-PORT.app.github.dev host;
   // the browser cannot use 127.0.0.1 to reach the Codespace from your computer.
@@ -65,8 +65,7 @@
   async function loadNotes() {
     const response = await fetch(api + '/entries');
     if (!response.ok) {
-      showError('Could not load your subscriptions (server said ' + response.status + '). Try reloading.');
-      return [];
+      throw new Error('Could not load your subscriptions (server said ' + response.status + '). Try reloading.');
     }
     return response.json();
   }
@@ -128,11 +127,13 @@
       deleteButton.addEventListener('click', async () => {
         try {
           if (!(await deleteNote(note.id))) return;
-          await refresh();
-          saveStatus.textContent = 'Subscription deleted.';
+          const refreshed = await refresh();
+          saveStatus.textContent = refreshed
+            ? 'Subscription deleted.'
+            : 'Subscription deleted, but the list could not refresh. Reload before trying again.';
           noteInput.focus();
         } catch {
-          showError('Could not reach the server. Nothing was deleted.');
+          showError('Could not confirm deletion. Reload before trying again.');
         }
       });
       listItem.append(noteText, deleteButton);
@@ -154,12 +155,14 @@
   async function refresh() {
     try {
       notes = await loadNotes();
+      renderNotes();
+      return true;
     } catch {
-      // The network itself failed (offline, DNS, CORS). fetch throws here.
-      showError('Could not reach the server. Your subscriptions are safe; try again shortly.');
-      notes = [];
+      // A failed read is not evidence that the database is empty.
+      showError('Could not refresh subscriptions. The displayed list may be out of date. Try reloading.');
+      emptyState.hidden = true;
+      return false;
     }
-    renderNotes();
   }
 
   noteForm.addEventListener('submit', async event => {
@@ -214,15 +217,17 @@
       entry.renewal_date = renewalDate || null;
       if (!(await saveNote(entry))) return;
     } catch {
-      showError('Could not reach the server. Your entry is still here; try again.');
+      showError('Could not confirm the save. Your entry is still here; reload to check before retrying.');
       return;
     }
-    await refresh();
+    const refreshed = await refresh();
     noteInput.value = '';
     priceInput.value = '';
     renewalInput.value = '';
     noteInput.focus();
-    saveStatus.textContent = 'Subscription saved.';
+    saveStatus.textContent = refreshed
+      ? 'Subscription saved.'
+      : 'Subscription saved, but the list could not refresh. Reload before trying again.';
   });
 
   refresh();

@@ -131,3 +131,9 @@ Run `npm test` with Node 22+ for isolated SQLite/DOM-double checks; for real loc
 - [Evals](evals/), [decision metric query](evals/queries/), [historical HW5 judgment](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/JUDGMENT.md)
 
 **Hours spent:** owner must supply actual hours; no measured total is available to the assistant. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
+
+## December 11 owner-executed verification and release preparation
+
+[Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile must be committed before claiming the remote branch passes the security gate. No new production deployment or user study verified.
+
+[Pages release guide](docs/PAGES-DEPLOYMENT.md) (expected URL, not verified) · [Isolation options](docs/ISOLATION-OPTIONS.md) · [Three-user study guide](docs/USER-STUDY-GUIDE.md) · [Kept-human candidate](docs/HUMAN-BUILD-GUIDE.md) · [Independent judgment preparation](docs/INDEPENDENT-JUDGMENT.md) · [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1).

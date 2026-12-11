@@ -111,3 +111,7 @@ The rows that became code in HW5:
 ## December 11 proposed evaluation expansion (DDR-004)
 
 Historical results above remain unchanged. New tests in `evals/` cover Worker handler behavior using in-memory SQLite, UI behavior using a minimal DOM/network double, error responses and synthetic metric fixtures. These are not a real browser, Cloudflare D1, independent judgment or production test. Run `npm test` on Node 22+ and record actual output. Run again with the isolated local Worker for D1 integration. [Rerunnable observation metric](../evals/queries/README.md) reads only owner-recorded de-identified sessions; no observations have been supplied. Production verdict and independent judgment remain pending. See [final checklist](../docs/FINAL-CHECKLIST.md).
+
+## December 11 actual owner-run results
+
+[Evidence record](../docs/VERIFICATION-2026-12-11.md): initial 24/24 pass, 2451.51259 ms; audit 3 high. Targeted local Wrangler upgrade: 24/24 pass, 941.128584 ms; audit 0; ws 8.23.1. Lockfile push, real local D1, production, independent judgment and participant measures pending. Empty observation query produced NOT MEASURED. Error log addition: one transitive dependency chain (3 reported high findings), remediated in owner local checkout; remote verification pending.

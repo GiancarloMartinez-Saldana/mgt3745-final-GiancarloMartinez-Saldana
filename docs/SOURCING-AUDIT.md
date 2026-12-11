@@ -121,3 +121,7 @@ Hours are estimates for a simple prototype, **not time already spent**.
 **Supported.** D1 received **Trial** due to the shared unauthenticated database; optional development/builder services were also assessed conservatively. GitHub Pages was **not deployed** because the Worker now serves both API and frontend assets. The original falsifiable prediction is therefore met, independent of whether all follow-up work is finished.
 
 **Final deployed verification (2026-11-12):** Cloudflare uploaded three assets (`/index.html`, `/styles.css`, `/app.js`) and deployed `mgt3745-final-subscriptions` at https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/. A remote database query confirmed that the D1 `entries` table exists. The user manually confirmed **create → refresh/persistence → delete**, including monthly total updating, in the public website. Remaining limitations: the API is unauthenticated and all entries are shared, remote export/restore was not tested, and the live renewal-date round-trip was not independently checked. The installed package-path total, exact release timestamp, release publisher and license are now documented.
+
+## December 11 follow-up
+
+[Actual owner-run evidence](VERIFICATION-2026-12-11.md): 3 high findings on original lockfile; exact Wrangler 4.173.1 upgrade yielded 0 vulnerabilities and 24/24 checks. Dependency tree confirms ws 8.23.1. Remote lockfile push and local D1 recheck pending. Do not rewrite the November sourcing snapshot.

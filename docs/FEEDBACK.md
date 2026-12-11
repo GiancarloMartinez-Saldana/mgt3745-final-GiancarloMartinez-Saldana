@@ -19,3 +19,7 @@ Recruit **at least 3 consenting adult** participants, if feasible, and ask each 
 | *No sessions yet* | — | — | — | — | — | — |
 
 When n is under ten, report **counts**, not percentages. For each participant, ask: **“How would you feel if you could no longer use this?”** (Very / somewhat / not disappointed); do not invent or substitute a hypothetical answer. Enter new results only after they occur. Add date and number of users to the milestone Issue follow-up if the professor requests them.
+
+## December 11 facilitator instructions
+
+See [three-user study guide](USER-STUDY-GUIDE.md) for consent, fictional task values, expected totals, measurement definitions and recording protocol. No new observations received; actual empty metric query returned insufficient sessions. Preserve the STOP boundary and obtain owner approval before any fictional-only study.

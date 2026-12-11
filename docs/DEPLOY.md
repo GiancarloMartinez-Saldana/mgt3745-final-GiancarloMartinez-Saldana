@@ -83,3 +83,7 @@ The [prospective DECISION-001](DECISION-001.md) was created **November 14, after
 ## December 11 proposed release checks
 
 After owner review and merge: run `npm ci`, `npm test`, `npm audit`, initialize isolated local D1 and repeat the tests against the running local Worker. Review the intended Cloudflare account and database before deploying; no migration is required by this branch. The GitHub Pages requirement is not yet confirmed: in repository Settings → Pages choose Deploy from a branch, main, /(root), then verify the published URL. The root frontend now targets the final Worker rather than HW4. Confirm both frontend origins with fictional data only. No deployment, remote database access, or rollback was performed by this assistant.
+
+## December 11 evidence and Pages preparation
+
+[Actual test and audit transcript excerpts](VERIFICATION-2026-12-11.md). [Pages release instructions](PAGES-DEPLOYMENT.md), including expected URL and owner settings action. [Isolation alternatives](ISOLATION-OPTIONS.md) are proposals only. No live deployment performed.

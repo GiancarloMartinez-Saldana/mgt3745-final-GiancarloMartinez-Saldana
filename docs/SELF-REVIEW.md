@@ -19,3 +19,7 @@ What the AI could **not** supply from general language alone was the actual two-
 ## Next reversible improvements
 
 The [forward-looking decision record](DECISION-001.md) sets a numeric rule: no real-user/private-data deployment without verified access controls, 0 unauthorized cross-user operations, passing tests, zero unresolved high/critical npm findings, and tested sandbox recovery. The [deployment guide](DEPLOY.md) contains a rollback **plan**, but no live rollback has been conducted or claimed. Collect dated independent user task results only with fictional records and explicit consent, and log actual rather than estimated hours.
+
+## December 11 evidence index for owner reflection (AI-prepared)
+
+[Actual verification](VERIFICATION-2026-12-11.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [audit](AUDIT.md), [kept-human candidate](HUMAN-BUILD-GUIDE.md), [independent judgment preparation](INDEPENDENT-JUDGMENT.md), [study guide](USER-STUDY-GUIDE.md). Owner must write personal reflection, distinguish their own code/observations from AI output, and resolve verdicts. No new personal attestation supplied by AI.

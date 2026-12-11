@@ -13,3 +13,7 @@ This is a remediation checklist, not a completed attestation.
 - Verify README links and live URLs, then submit repository URL to Canvas by December 14, 11:59 PM ET.
 
 Historical timing gaps cannot be backdated. No AI model is called by the product. Shared D1 remains unauthenticated; no private data rollout. No production checks or human observations were performed during this session.
+
+## December 11 progress
+
+24/24 tests twice and local upgraded audit 0 verified by owner. Commit/push actual npm package and lockfile, pull this documentation update, rerun local D1 tests. Pages prepared, not enabled. See [release guide](PAGES-DEPLOYMENT.md), [human build](HUMAN-BUILD-GUIDE.md), [user study](USER-STUDY-GUIDE.md), [independent judgment](INDEPENDENT-JUDGMENT.md). Obtain prior DDR for any new grader or architecture delegation. Owner approval and final decision remain outstanding.

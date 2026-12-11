@@ -163,3 +163,6 @@ flowchart LR
 
 The [DEPLOY.md](../docs/DEPLOY.md) runbook records the owner-approved procedure for listing deployments and choosing a known-good Cloudflare Worker version, along with a disposable test procedure. **No production rollback was exercised, and no remote D1 data was restored.** Rolling back Worker code does not reverse D1 data or schema; preserve compatible versions and test recovery on an isolated database before claiming readiness.
 
+## December 11 proposed release topology (owner approval pending)
+
+GitHub Pages static HTML/CSS/JS → HTTPS final Cloudflare Worker → bound D1. Existing Worker static assets remain a same-origin alternative. No new identity architecture accepted; [options assessment](../docs/ISOLATION-OPTIONS.md) compares dedicated fictional sandbox, localStorage, bearer credentials and managed identity. CORS is not authentication. Pages deployment not verified.

@@ -104,3 +104,36 @@ The professor's November 17 milestone refers to the **November 12** repo snapsho
 HW5 records its use of Claude Code, bolt.new, and Google AI Studio in the original DDR files. ChatGPT with a GitHub connection was used on November 11, 2026 to transfer and organize the source files, identify a narrower runtime dependency set, review vendor information and create the sourcing audit. The user subsequently ran the copied tests in Codespaces against the local Worker and reported **7 passed, 0 failed**; npm audit returned **0 vulnerabilities** after the Wrangler update. A local D1 export was also verified.
 
 **Verification summary (Nov 12, 2026):** `npm audit` returned 0 vulnerabilities; local API `npm test` reported 7 passed/0 failed; a local D1 database export succeeded; the remote `entries` table exists; Wrangler deployed the final Worker and 3 static assets; the user manually verified live create, reload/persistence, and delete with the monthly total updating. Not yet independently checked: a live renewal-date round trip, remote database export/restore, and new GIF/video demo.
+
+## December 11 final iteration — proposed changes (AI-assisted)
+
+See [DDR-004](docs/DDR-004.md), [DDR-005](docs/DDR-005.md) and the [verification checklist](docs/FINAL-CHECKLIST.md). The branch changes have not been deployed or independently verified. The existing Worker URL above is historical deployment evidence. GitHub Pages must be enabled and its URL tested by the owner before claiming deployment there.
+
+Run `npm test` with Node 22+ for isolated SQLite/DOM-double checks; for real local D1 integration, start the local Worker and run `API=http://127.0.0.1:8787 npm test`. Never direct automated writes to production.
+
+### Complete artifact index
+
+- [PROJECT](context/PROJECT.md)
+- [USERS](context/USERS.md)
+- [STYLE](context/STYLE.md)
+- [STANDARDS](context/STANDARDS.md)
+- [FEATURES](context/FEATURES.md)
+- [ARCHITECTURE](context/ARCHITECTURE.md)
+- [TOOLS](context/TOOLS.md)
+- [SKILLS](context/SKILLS.md)
+- [EVALS](context/EVALS.md)
+- [CLAUDE](context/CLAUDE.md)
+- [AGENTS](context/AGENTS.md)
+- [DESIGN](context/DESIGN.md)
+- [Root agent pointer](AGENTS.md), [Copilot pointer](.github/copilot-instructions.md), [audit prompt](.github/prompts/audit.prompt.md), [DDR prompt](.github/prompts/ddr.prompt.md), [PR template](.github/pull_request_template.md)
+- [ADR-001](docs/ADR-001.md), [ADR-002](docs/ADR-002.md), [DDR log](docs/DDR-LOG.md), [DDR-004](docs/DDR-004.md), [DDR-005](docs/DDR-005.md)
+- [Decision](docs/DECISION-001.md), [Feedback](docs/FEEDBACK.md), [Audit](docs/AUDIT.md), [Deploy](docs/DEPLOY.md), [Self-review](docs/SELF-REVIEW.md)
+- [Evals](evals/), [decision metric query](evals/queries/), [historical HW5 judgment](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/JUDGMENT.md)
+
+**Hours spent:** owner must supply actual hours; no measured total is available to the assistant. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
+
+## December 11 owner-executed verification and release preparation
+
+[Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile must be committed before claiming the remote branch passes the security gate. No new production deployment or user study verified.
+
+[Pages release guide](docs/PAGES-DEPLOYMENT.md) (expected URL, not verified) · [Isolation options](docs/ISOLATION-OPTIONS.md) · [Three-user study guide](docs/USER-STUDY-GUIDE.md) · [Kept-human candidate](docs/HUMAN-BUILD-GUIDE.md) · [Independent judgment preparation](docs/INDEPENDENT-JUDGMENT.md) · [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1).

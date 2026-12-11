@@ -174,3 +174,7 @@ re-run live.
 | HTML in a name is not executed (with a date) | PASS | PASS (local) | `<img src=x onerror=alert(1)>` with a date saved: no `<img>` in the list. |
 | HW4 rows (order, store, price rule, missing name) | PASS | PASS | evals #1–#4, unchanged assertions. |
 | Same evals against the HW4 Worker | — | 4 of 7 | The three HW5 tests fail on the HW4 Worker, so they test the feature, not the setup. |
+
+## December 11 candidate verification
+
+[Owner-run isolated tests](../docs/VERIFICATION-2026-12-11.md) passed 24/24, including F-01/F-05 and E-HW4-2. No new feature scope accepted. The last-deletion empty total remains blank; [kept-human candidate](../docs/HUMAN-BUILD-GUIDE.md) is reserved for owner implementation. Historical timing and browser results are not reclassified as fresh production evidence.

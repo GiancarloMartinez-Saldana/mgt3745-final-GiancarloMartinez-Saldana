@@ -33,3 +33,7 @@ New user authentication requirements, vendor price/limit changes, a new package,
 - Local API: 7/7 tests passed; npm audit: 0 vulnerabilities after exact-pinned Wrangler upgrade; remote D1 contains `entries` table.
 - User tested the production browser flow: save a fictional entry, reload and observe persistence, delete and observe updated monthly total.
 - Exit demonstration: local D1 SQL export `backup.sql` (641 bytes), verified schema includes `CREATE TABLE entries (`. This does **not** verify remote data export or restore.
+
+## December 11 dependency recheck
+
+Owner audit found 3 high findings in ws 8.21.0 via miniflare and Wrangler 4.161.0. Targeted upgrade in Codespaces to Wrangler 4.173.1 resolved audit findings (0); Miniflare 5.20261208.1, ws 8.23.1, 86 audited packages. Deprecated node-domexception warning tracked, not a failing audit. At inspection remote still pinned 4.161.0: update package and generated lockfile together. No vendor-wide current pricing or model check claimed. [Evidence](../docs/VERIFICATION-2026-12-11.md).

@@ -34,3 +34,11 @@ The API has no authentication and all records are shared in one D1 table. The ap
 - **Current decision as of November 14: STOP real-user/private-data rollout.** A later decision may change to ship only after dated evidence meets **all** thresholds above. Reversal trigger: any guardrail breach, Cloudflare policy change, or newly discovered data exposure.
 
 See the architecture's [trust boundary](../context/ARCHITECTURE.md), the [DDR boundaries](DDR-LOG.md), and the [deployment runbook](DEPLOY.md).
+
+## December 11 measurement tooling (AI-authored under DDR-004/005)
+
+The original criteria and stop decision remain unchanged. Run `node evals/queries/score-feedback.mjs docs/feedback-metrics.json` to count actual observed sessions against the prospective demo-task threshold. See [query instructions](../evals/queries/README.md). Empty input is not measured; no result or new release decision is asserted here.
+
+## December 11 evidence update (not final decision)
+
+[Observed test/audit results](VERIFICATION-2026-12-11.md): 24/24 isolated tests pass; initial audit fails, upgraded local checkout audit passes with 0 vulnerabilities. Remote lockfile, local D1 integration, cross-user isolation, recovery and actual participant measures not verified. Default STOP remains; owner must personally approve any bounded fictional-only study exception and resolve final decision.

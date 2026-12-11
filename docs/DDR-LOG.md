@@ -10,3 +10,14 @@
 | Module 12 planning and template reconciliation (post-snapshot) | 2026-11-14 | Convert AGENTS/CLAUDE/DESIGN/SKILLS/DECISION/SELF-REVIEW/FEEDBACK templates into project-specific records; append trust boundaries, prospective EVALS gates, context-audit verdicts and an untested rollback runbook | ChatGPT (GPT-6) via GitHub connector; owner accountable for review | Not measured (no savings claimed) | GitHub file/diff inspection, cross-linked committed documentation, Cloudflare [official rollback guide](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/). **No** new authenticated remote test, production rollback, D1 restore, or user study performed | Documentation committed; real-world verification still outstanding |
 
 **Verification provenance:** The assistant did not itself operate the Codespace or Cloudflare account. The user supplied terminal output showing local test/audit/export results, authenticated D1 table inspection, and a successful production deploy, and confirmed live save/refresh/delete in the browser. Do not mistake the local export for a remote backup/restore or the demonstration app for a private-data-safe production product.
+
+## December 11 delegation ledger (AI-authored; owner review pending)
+
+| DDR | Date | Task | Tool | Net hours | Verification | Status |
+|---|---|---|---|---|---|---|
+| [004](DDR-004.md) | 2026-12-11 | Technical routing, error handling, isolated evals, decision metric | ChatGPT/GitHub | Estimated 8; actual unknown | Source inspection; execution pending | Proposed branch |
+| [005](DDR-005.md) | 2026-12-11 | Artifact index, audit preparation, evidence checklist | ChatGPT/GitHub | Estimated 7; actual unknown | Source and commit-history inspection; owner approval pending | Proposed branch |
+
+Both records were committed in `d5401b830f04` before implementation; DDR-005 estimates revised in `8c7f6e9ba1be`. No claim is made that these authorize earlier work retroactively.
+
+December 11 follow-up for DDR-004/005: owner reported 24/24 passing before and after targeted Wrangler upgrade; audit 3 high → 0 in local checkout. [Evidence](VERIFICATION-2026-12-11.md). [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) remains draft; actual net hours and acceptance pending.

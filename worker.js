@@ -49,6 +49,8 @@ function corsHeaders(request) {
     "access-control-allow-headers": "content-type",
     // The answer depends on who asked, so caches must not reuse it across origins.
     "vary": "Origin",
+    // Shared demo responses must not be reused from a browser/proxy cache.
+    "cache-control": "no-store",
   };
   const origin = request.headers.get("origin");
   if (ALLOWED_ORIGINS.includes(origin)) {
@@ -60,13 +62,11 @@ function corsHeaders(request) {
 export default {
   async fetch(request, env) {
     const cors = corsHeaders(request);
-    // Anything that throws below becomes a readable 500 instead of a bare
-    // "Error 1101: Worker threw exception". The message names the cause,
-    // which is what your verification table needs.
+    // DDR-004: return a useful status without exposing internal SQL/binding details.
     try {
       return await handle(request, env, cors);
-    } catch (err) {
-      return new Response("server error: " + err.message, { status: 500, headers: cors });
+    } catch {
+      return new Response("server error: unable to complete request", { status: 500, headers: cors });
     }
   },
 };
@@ -84,7 +84,7 @@ async function handle(request, env, cors) {
   // wrangler.toml still says PASTE_ID_HERE or the id was pasted badly.
   if (!env.DB) {
     return new Response(
-      "server error: no D1 binding. Check database_id in wrangler.toml and redeploy.",
+      "server error: database unavailable",
       { status: 500, headers: cors });
   }
 

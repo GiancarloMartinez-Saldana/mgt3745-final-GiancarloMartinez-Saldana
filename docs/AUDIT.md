@@ -31,3 +31,28 @@
 ## Audit 2: Not yet performed (December 9–14 final-iteration window)
 
 This future audit will check whether the November 14 corrective changes addressed the issues from the milestone, review evidence for real-user safety and rollback, and name retained, merged, rewritten or removed context files. **No future verdict is claimed now.**
+
+## Audit 2 preparation — December 11, 2026 (DDR-005; owner verdicts pending)
+
+Assistant inspected the context files and Git history. These are proposed verdicts, not owner approvals. Base: `8c7f6e9ba1be`. Last changed dates are pre-remediation Git dates (UTC).
+
+| File | Last changed | Proposed verdict | Reason |
+|---|---|---|---|
+| PROJECT | Nov 14 | Keep | Three measures and bounded prototype scope |
+| USERS | Nov 14 | Keep | Historical interviews distinguished from task sessions |
+| STYLE | Nov 12 | Keep | Canonical tokens; historical screenshots external |
+| STANDARDS | Nov 12 | Keep | Concrete SQL, rendering and error rules |
+| FEATURES | Nov 14 | Keep | F-01/F-05 shipped scope explicit |
+| ARCHITECTURE | Nov 14 | Keep | Worker/D1 trust boundary; Pages addition needs owner approval |
+| TOOLS | Nov 13 | Keep | Pinned dependency; current audit not yet run |
+| SKILLS | Nov 14 | Keep | Evidence-based skill references |
+| EVALS | Nov 14 | Rewrite | Append new test methods; results pending |
+| CLAUDE | Nov 14 | Keep | Explicit AI boundaries |
+| AGENTS | Nov 14 | Rewrite | Add isolated test instructions |
+| DESIGN | Nov 14 | Merge | Retain pointer to STYLE |
+
+Owner must approve or amend each verdict, link the PR, and record actual verification. This audit is not a retroactive correction of Audit 1.
+
+### December 11 supplemental audit facts (DDR-005)
+
+[PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) contains the proposed changes. Read the existing [.github/prompts/audit.prompt.md](../.github/prompts/audit.prompt.md) and used its fact-gathering instruction text manually; not a Copilot slash invocation. PROJECT/USERS/FEATURES overlap on scope and users; STYLE/DESIGN/STANDARDS overlap on visual tokens; CLAUDE/AGENTS/STANDARDS overlap on rules; ARCHITECTURE/TOOLS/EVALS overlap on Worker, D1, Wrangler and verification; SKILLS references evidence across these files. Historical image links in STYLE/FEATURES are not current screenshots. TOOLS/EVALS now have dated audit results; old results remain historical. Owner must approve per-file verdicts and reconcile actual upgraded lockfile. [Verification](VERIFICATION-2026-12-11.md).

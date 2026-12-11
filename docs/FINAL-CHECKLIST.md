@@ -1,0 +1,15 @@
+# Final submission checklist — December 11 (AI-generated under DDR-005)
+
+This is a remediation checklist, not a completed attestation.
+
+- Review branch diff, run `npm ci`, `npm test`, `npm audit`; retain actual terminal output.
+- Run real local D1 integration; verify both deployment URLs after owner-approved release.
+- Personally implement and commit one Must-be EARS row in Codespaces, with prior kept-human DDR and reason; do not attribute generated code to yourself.
+- Observe three distinct consenting users with fictional data, record role only, exact disappointment answer and outcome/leading/guardrail counts. Never enter private records in shared D1.
+- Run the decision query after entering real measurements; resolve the decision personally.
+- Obtain independent judgment grading using raw evidence and source, under a new prior DDR if delegating to another tool.
+- Approve Audit 2 verdicts and link actual PR; record studio feedback if available.
+- Record actual hours and net savings, resolve DDR outcomes, write personal Homogenization Check, production verdict, and final decision.
+- Verify README links and live URLs, then submit repository URL to Canvas by December 14, 11:59 PM ET.
+
+Historical timing gaps cannot be backdated. No AI model is called by the product. Shared D1 remains unauthenticated; no private data rollout. No production checks or human observations were performed during this session.

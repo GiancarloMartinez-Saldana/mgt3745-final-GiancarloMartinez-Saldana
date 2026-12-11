@@ -17,3 +17,7 @@ The project owner is accountable for accepting generated changes and deployment.
 ## Release and reversal
 
 Verify the authenticated Cloudflare account and existing D1 database before deploying. `wrangler rollback` can revert a Worker version but **does not reverse D1 data changes**. Any actual rollback needs owner approval and a dated test record.
+
+## December 11 proposed verification workflow
+
+`npm test` now defaults to an isolated Node 22+ SQLite adapter and DOM/network doubles. Set API to the local Worker only for D1 integration. Do not treat these tests as production or independent judgment evidence.

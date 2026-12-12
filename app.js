@@ -111,9 +111,8 @@
     emptyState.hidden = notes.length > 0;
 
     const total = notes.reduce((sum, entry) => sum + entry.price, 0);
-    spendTotal.textContent = notes.length > 0
-      ? `Total monthly spend: ${formatPrice(total)}`
-      : '';
+    spendTotal.textContent =
+     `Total monthly spend: ${formatPrice(total)}`;
 
     notes.forEach((note, index) => {
       const listItem = document.createElement('li');

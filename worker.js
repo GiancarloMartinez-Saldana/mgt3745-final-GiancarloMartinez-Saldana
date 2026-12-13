@@ -28,6 +28,13 @@ const ALLOWED_ORIGINS = [
 
 const SERVICE_MAX_CHARS = 200;
 
+// DDR-008: accept only bounded, cent-precision USD amounts.
+function isValidPrice(price) {
+  return typeof price === "number" && Number.isFinite(price)
+    && price >= 0.01 && price <= 10000
+    && Number(price.toFixed(2)) === price;
+}
+
 // A renewal date is optional. When present it must be a real calendar day in
 // YYYY-MM-DD form, the format <input type="date"> sends. Returns the date to
 // store, null for "no date", or undefined when the value is not acceptable.
@@ -89,8 +96,8 @@ async function handle(request, env, cors) {
   }
 
   // EARS: THE SYSTEM SHALL return all entries in creation order.
-  // The bare workers.dev URL answers the same way, so whoever opens the root
-  // (a grader, a link without /entries) sees the entries instead of a 404.
+  // Static assets normally serve the root page; this handler also supports
+  // GET / when a request reaches the Worker directly.
   if (request.method === "GET" && (url.pathname === "/entries" || url.pathname === "/")) {
     const { results } = await env.DB.prepare(
       "SELECT id, service, price, renewal_date, created_at FROM entries ORDER BY id").all();
@@ -122,8 +129,8 @@ async function handle(request, env, cors) {
     // The page already checks this in HW3, but the page is not the only client:
     // anyone with curl can POST, and a bad price would corrupt every user's total.
     const price = body.price;
-    if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
-      return new Response("price must be a number greater than 0", { status: 400, headers: cors });
+    if (!isValidPrice(price)) {
+      return new Response("price must be $0.01–$10,000.00 with at most two decimal places", { status: 400, headers: cors });
     }
 
     // EARS O-HW5-1 / E-HW5-2 / U-HW5-3 (FEATURES.md, HW5): WHERE an entry

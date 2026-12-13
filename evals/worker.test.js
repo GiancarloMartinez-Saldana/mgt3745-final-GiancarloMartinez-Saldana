@@ -161,3 +161,16 @@ test("malformed JSON returns a readable 400", async () => {
   assert.equal(response.status, 400);
   assert.match(await response.text(), /JSON/);
 });
+
+test("DDR-008: enforce bounded cent-precision prices at the API", async () => {
+  for (const price of [0.001, 0.004, 1.234, 10000.01, 1e308]) {
+    const res = await post({ service: "eval-bad-price-ddr008", price });
+    assert.equal(res.status, 400, "reject " + price);
+    assert.match(await res.text(), /price/);
+  }
+  assert.ok(!(await listEntries()).some(row => row.service === "eval-bad-price-ddr008"));
+  for (const price of [0.01, 19.99, 10000]) {
+    const row = await createAndFind({ price });
+    assert.equal(row.price, price);
+  }
+});

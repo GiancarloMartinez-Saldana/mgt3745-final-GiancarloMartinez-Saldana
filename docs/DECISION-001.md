@@ -42,3 +42,14 @@ The original criteria and stop decision remain unchanged. Run `node evals/querie
 ## December 11 evidence update (not final decision)
 
 [Observed test/audit results](VERIFICATION-2026-12-11.md): 24/24 isolated tests pass; initial audit fails, upgraded local checkout audit passes with 0 vulnerabilities. Remote lockfile, local D1 integration, cross-user isolation, recovery and actual participant measures not verified. Default STOP remains; owner must personally approve any bounded fictional-only study exception and resolve final decision.
+
+## December 13 observed-user evidence (DDR-005; owner decision pending)
+
+The owner reported three consenting local Codespaces-preview observations: two on December 10 and one on December 13. [De-identified observation record](FEEDBACK.md) and [metric input](feedback-metrics.json) preserve the task-level reports and later clarification. The exact tested commit and backend target are unknown; the earlier two sessions predate the December 11 remediation and standardized guide.
+
+- Outcome: 3/3 correct list and total per later owner confirmation, with exact spoken answers not retained.
+- Leading indicator: 1/3 completed the overall cycle unaided (20/24 individual tasks unaided); the prospective 3/3 target was not met.
+- Guardrail: one participant entered actual subscription data, with known records reportedly removed afterward. STOP remains applicable; no public exposure or verified purge is claimed. Conditional future interest in secure use is not a present-use request.
+- Disappointment: 0 very, 1 somewhat, 2 not. Mean ease 4.67/5; ease alone does not establish adoption.
+
+**AI recommendation, not owner resolution:** ITERATE the fictional prototype (clarify wording, optional dates and examples; consider edit), retain STOP for private-data rollout. No further real-data testing. Before another observed session, verify fictional-only isolation and obtain a prospective owner-approved exception; authentication, recovery and deployment gates remain unverified. The owner must record final decision, rationale, next test and reversal trigger. No historical criteria have been rewritten.

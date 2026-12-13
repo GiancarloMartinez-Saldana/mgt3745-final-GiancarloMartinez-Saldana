@@ -41,3 +41,8 @@ AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The p
 | DDR | Date | Task | Tool | Net hours | Verification | Status |
 |---|---|---|---|---|---|---|
 | [006](DDR-006.md) | 2026-12-11–12 | Empty-list monthly total, guided human edit | Codespaces / ChatGPT guidance | No realized delegation savings claimed; 75 min personal effort | Owner 24/24 tests and five linked visual artifacts | Implemented locally; late DDR commit and guidance disclosed; instructor determines hand-built qualification |
+
+
+**December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.
+
+| [007](DDR-007.md) | 2026-12-13 | Independent final-iteration review | Claude (fresh session; historical HW5 use disclosed) | Pending | Owner comparison and source checks planned | Prospective; not executed |

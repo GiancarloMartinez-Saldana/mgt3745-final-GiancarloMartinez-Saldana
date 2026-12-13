@@ -153,3 +153,6 @@ Retrospective estimate supplied by Giancarlo Martinez-Saldana, not a stopwatch m
 | **Total** | **17.5** |
 
 AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The previously reported 75 minutes for DDR-006 are treated as included in these totals, not added again; the owner has not supplied task-by-task attribution. Actual net time savings for DDR-004/005 remain unmeasured. Their prospective savings estimates must not be reported as achieved savings.
+
+
+**December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.

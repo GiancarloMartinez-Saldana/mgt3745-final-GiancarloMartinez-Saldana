@@ -23,3 +23,13 @@ The [forward-looking decision record](DECISION-001.md) sets a numeric rule: no r
 ## December 11 evidence index for owner reflection (AI-prepared)
 
 [Actual verification](VERIFICATION-2026-12-11.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [audit](AUDIT.md), [kept-human candidate](HUMAN-BUILD-GUIDE.md), [independent judgment preparation](INDEPENDENT-JUDGMENT.md), [study guide](USER-STUDY-GUIDE.md). Owner must write personal reflection, distinguish their own code/observations from AI output, and resolve verdicts. No new personal attestation supplied by AI.
+
+## December 13 owner reflection on user testing
+
+The following is the owner's own feedback, organized by ChatGPT under DDR-005. It is not an independent AI judgment or a substitute for the remaining personal Homogenization Check.
+
+- **What surprised me:** The mistakes users made and their desire for better language and clearer instructions.
+- **Biggest weakness:** The language needs improvement. The simplicity is a strength, but the application is almost too simple to provide much additional value.
+- **What I would prioritize with another week:** Add an edit button, make the wording more user-friendly, and consider expanding from subscription tracking to total monthly expense tracking. I think that could address a broader task without drastically changing the code.
+
+The proposed expansion is the owner's hypothesis, not a verified estimate of engineering effort or a commitment to build it. The [observed feedback](FEEDBACK.md) supports improving clarity and considering broader recurring-expense use. The existing privacy STOP guardrail remains in force; broader expense tracking would require renewed specification, scope and access-control review before any real-data use.

@@ -65,3 +65,33 @@ P1 used actual subscription information and costs, contrary to the fictional-onl
 ## Historical collection plan (retained for provenance)
 
 November 14 plan: three consenting adult users, fictional entries only, save/read/reload/delete and optional date; prospective threshold 3/3 unaided, no actual private data. December 11 [facilitator guide](USER-STUDY-GUIDE.md) added standardized test values, consent script and metric instructions. The earlier empty metric file was not evidence of successful testing. This December 13 record supersedes its empty status without backdating the new evidence.
+
+## December 13 owner-executed metric query
+
+After switching from main to the remediation branch and fast-forwarding to `d98e82decd9340c1e0daf2e42d5c4d1701994dd7`, the owner ran `node evals/queries/score-feedback.mjs docs/feedback-metrics.json` in Codespaces and supplied this terminal output:
+
+```json
+{
+  "sessions": 3,
+  "outcome": {
+    "correctListAndMonthlyTotal": 3
+  },
+  "leadingIndicator": {
+    "unaidedSaveReadReloadDelete": 1
+  },
+  "guardrail": {
+    "privateDataRequestsObserved": 1,
+    "privateDataEntryIncidentsObserved": 1,
+    "status": "STOP"
+  },
+  "disappointment": {
+    "very": 0,
+    "somewhat": 1,
+    "not": 2
+  },
+  "demoTaskThreshold": "STOP",
+  "limitation": "Observed sessions only. Does not establish authentication, global database privacy, recovery, or a production release decision."
+}
+```
+
+The earlier query on main returned zero because the newer observation file was not present there. The successful execution on the remediation branch confirms the query result, not independent verification of the observations or backend isolation. The owner retains final decision authority.

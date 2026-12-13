@@ -53,3 +53,7 @@ The owner reported three consenting local Codespaces-preview observations: two o
 - Disappointment: 0 very, 1 somewhat, 2 not. Mean ease 4.67/5; ease alone does not establish adoption.
 
 **AI recommendation, not owner resolution:** ITERATE the fictional prototype (clarify wording, optional dates and examples; consider edit), retain STOP for private-data rollout. No further real-data testing. Before another observed session, verify fictional-only isolation and obtain a prospective owner-approved exception; authentication, recovery and deployment gates remain unverified. The owner must record final decision, rationale, next test and reversal trigger. No historical criteria have been rewritten.
+
+## December 13 executed metric query
+
+The owner successfully ran the decision query in Codespaces at `d98e82d`. [Terminal output and provenance](FEEDBACK.md#december-13-owner-executed-metric-query) are recorded verbatim. The query returned 3 sessions, 3 correct outcomes, 1 unaided cycle, 1 private-data request flag, 1 entry incident, and STOP for the guardrail and demo threshold. The request-field interpretation and study limitations remain as documented in FEEDBACK.md. This is measured evidence for the existing stop rule, not the owner's final resolution or verification of production access controls.

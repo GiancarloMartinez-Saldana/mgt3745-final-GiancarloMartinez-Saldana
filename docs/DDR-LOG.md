@@ -20,7 +20,7 @@
 
 Both records were committed in `d5401b830f04` before implementation; DDR-005 estimates revised in `8c7f6e9ba1be`. No claim is made that these authorize earlier work retroactively.
 
-December 11 follow-up for DDR-004/005: owner reported 24/24 passing before and after targeted Wrangler upgrade; audit 3 high → 0 in local checkout. [Evidence](VERIFICATION-2026-12-11.md). [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) remains draft; actual net hours and acceptance pending.
+December 11 follow-up for DDR-004/005: owner reported 24/24 passing before and after targeted Wrangler upgrade; audit 3 high → 0 in local checkout. [Evidence](VERIFICATION-2026-12-11.md). [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) was subsequently merged; actual net hours remain unknown.
 
 ## December 13 owner-reported project time
 
@@ -46,3 +46,10 @@ AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The p
 **December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.
 
 | [007](DDR-007.md) | 2026-12-13 | Independent final-iteration review | Claude (owner-reported Sonnet 5.5, medium usage; historical HW5 use disclosed) | 10 min owner-reported effort; net savings unknown | [Full response](CLAUDE-REVIEW-RESPONSE.md), [owner comparison and resolution](INDEPENDENT-JUDGMENT.md) | Review and three disagreements resolved; final owner ITERATE/STOP recorded |
+
+
+## December 13 bounded correction
+
+| DDR | Tool | Net hours | Verification | Status |
+|---|---|---|---|---|
+| [008](DDR-008.md) | ChatGPT / GitHub | Estimated 2.5; actual unknown | Source changes and tests committed; owner execution pending | Implemented; release not approved |

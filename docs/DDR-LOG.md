@@ -20,4 +20,36 @@
 
 Both records were committed in `d5401b830f04` before implementation; DDR-005 estimates revised in `8c7f6e9ba1be`. No claim is made that these authorize earlier work retroactively.
 
-December 11 follow-up for DDR-004/005: owner reported 24/24 passing before and after targeted Wrangler upgrade; audit 3 high → 0 in local checkout. [Evidence](VERIFICATION-2026-12-11.md). [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) remains draft; actual net hours and acceptance pending.
+December 11 follow-up for DDR-004/005: owner reported 24/24 passing before and after targeted Wrangler upgrade; audit 3 high → 0 in local checkout. [Evidence](VERIFICATION-2026-12-11.md). [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) was subsequently merged; actual net hours remain unknown.
+
+## December 13 owner-reported project time
+
+Retrospective estimate supplied by Giancarlo Martinez-Saldana, not a stopwatch measurement. These categories describe total personal effort to date and are not separate estimates of time saved through delegation.
+
+| Activity | Estimated hours |
+|---|---:|
+| Planning and research | 1 |
+| Development and coding | 3 |
+| AI prompting and delegation | 7 |
+| Troubleshooting | 3 |
+| Testing and interviews | 1.5 |
+| Documentation and GitHub management | 2 |
+| **Total** | **17.5** |
+
+AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The previously reported 75 minutes for DDR-006 are treated as included in these totals, not added again; the owner has not supplied task-by-task attribution. Actual net time savings for DDR-004/005 remain unmeasured. Their prospective savings estimates must not be reported as achieved savings.
+
+| DDR | Date | Task | Tool | Net hours | Verification | Status |
+|---|---|---|---|---|---|---|
+| [006](DDR-006.md) | 2026-12-11–12 | Empty-list monthly total, guided human edit | Codespaces / ChatGPT guidance | No realized delegation savings claimed; 75 min personal effort | Owner 24/24 tests and five linked visual artifacts | Implemented locally; late DDR commit and guidance disclosed; instructor determines hand-built qualification |
+
+
+**December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.
+
+| [007](DDR-007.md) | 2026-12-13 | Independent final-iteration review | Claude (owner-reported Sonnet 5.5, medium usage; historical HW5 use disclosed) | 10 min owner-reported effort; net savings unknown | [Full response](CLAUDE-REVIEW-RESPONSE.md), [owner comparison and resolution](INDEPENDENT-JUDGMENT.md) | Review and three disagreements resolved; final owner ITERATE/STOP recorded |
+
+
+## December 13 bounded correction
+
+| DDR | Tool | Net hours | Verification | Status |
+|---|---|---|---|---|
+| [008](DDR-008.md) | ChatGPT / GitHub | Estimated 2.5; actual unknown | Source changes and tests committed; owner execution pending | Implemented; release not approved |

@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "role": "High school teacher",
+    "date": "2026-12-13",
+    "consent": true,
+    "outcomeCorrect": true,
+    "completedUnaided": false,
+    "requestedPrivateData": true,
+    "privateDataEntered": true,
+    "disappointment": "not"
+  },
+  {
+    "role": "College professor",
+    "date": "2026-12-10",
+    "consent": true,
+    "outcomeCorrect": true,
+    "completedUnaided": false,
+    "requestedPrivateData": false,
+    "privateDataEntered": false,
+    "disappointment": "somewhat"
+  },
+  {
+    "role": "College student",
+    "date": "2026-12-10",
+    "consent": true,
+    "outcomeCorrect": true,
+    "completedUnaided": true,
+    "requestedPrivateData": false,
+    "privateDataEntered": false,
+    "disappointment": "not"
+  }
+]

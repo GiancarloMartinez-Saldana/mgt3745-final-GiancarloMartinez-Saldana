@@ -23,3 +23,23 @@ The [forward-looking decision record](DECISION-001.md) sets a numeric rule: no r
 ## December 11 evidence index for owner reflection (AI-prepared)
 
 [Actual verification](VERIFICATION-2026-12-11.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [audit](AUDIT.md), [kept-human candidate](HUMAN-BUILD-GUIDE.md), [independent judgment preparation](INDEPENDENT-JUDGMENT.md), [study guide](USER-STUDY-GUIDE.md). Owner must write personal reflection, distinguish their own code/observations from AI output, and resolve verdicts. No new personal attestation supplied by AI.
+
+## December 13 owner reflection on user testing
+
+The following is the owner's own feedback, organized by ChatGPT under DDR-005. It is not an independent AI judgment or a substitute for the remaining personal Homogenization Check.
+
+- **What surprised me:** The mistakes users made and their desire for better language and clearer instructions.
+- **Biggest weakness:** The language needs improvement. The simplicity is a strength, but the application is almost too simple to provide much additional value.
+- **What I would prioritize with another week:** Add an edit button, make the wording more user-friendly, and consider expanding from subscription tracking to total monthly expense tracking. I think that could address a broader task without drastically changing the code.
+
+The proposed expansion is the owner's hypothesis, not a verified estimate of engineering effort or a commitment to build it. The [observed feedback](FEEDBACK.md) supports improving clarity and considering broader recurring-expense use. The existing privacy STOP guardrail remains in force; broader expense tracking would require renewed specification, scope and access-control review before any real-data use.
+
+## December 13 owner Homogenization Check
+
+Owner's answers, lightly edited by ChatGPT under DDR-005:
+
+- **Personal contribution:** My most important personal contribution was conducting the interviews and observing how real users interacted with my website. Their feedback revealed weaknesses and opportunities that AI alone could not establish.
+- **AI contribution:** AI assisted with almost all of the coding and made the planning process significantly easier by helping me organize the project, identify necessary steps, and develop an implementation plan.
+- **Learning:** AI is an incredibly adaptable tool capable of accomplishing a wide range of tasks. However, a technically functional product does not necessarily mean the underlying idea is good. Human intervention, critical thinking, and genuine customer feedback are necessary to identify meaningful improvements and create a product that provides real value.
+
+Specific evidence: [three observed sessions](FEEDBACK.md) identified renewal wording friction and an edit-button request; only one participant completed the full cycle unaided. The [guided human edit](DDR-006.md) and actual user-executed checks are distinct from AI-authored implementation. The owner estimates 40 hours without AI versus 17.5 with AI to date; this is retrospective, not measured savings.

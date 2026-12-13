@@ -42,3 +42,28 @@ The original criteria and stop decision remain unchanged. Run `node evals/querie
 ## December 11 evidence update (not final decision)
 
 [Observed test/audit results](VERIFICATION-2026-12-11.md): 24/24 isolated tests pass; initial audit fails, upgraded local checkout audit passes with 0 vulnerabilities. Remote lockfile, local D1 integration, cross-user isolation, recovery and actual participant measures not verified. Default STOP remains; owner must personally approve any bounded fictional-only study exception and resolve final decision.
+
+## December 13 observed-user evidence (DDR-005; owner decision pending)
+
+The owner reported three consenting local Codespaces-preview observations: two on December 10 and one on December 13. [De-identified observation record](FEEDBACK.md) and [metric input](feedback-metrics.json) preserve the task-level reports and later clarification. The exact tested commit and backend target are unknown; the earlier two sessions predate the December 11 remediation and standardized guide.
+
+- Outcome: 3/3 correct list and total per later owner confirmation, with exact spoken answers not retained.
+- Leading indicator: 1/3 completed the overall cycle unaided (20/24 individual tasks unaided); the prospective 3/3 target was not met.
+- Guardrail: one participant entered actual subscription data, with known records reportedly removed afterward. STOP remains applicable; no public exposure or verified purge is claimed. Conditional future interest in secure use is not a present-use request.
+- Disappointment: 0 very, 1 somewhat, 2 not. Mean ease 4.67/5; ease alone does not establish adoption.
+
+**AI recommendation, not owner resolution:** ITERATE the fictional prototype (clarify wording, optional dates and examples; consider edit), retain STOP for private-data rollout. No further real-data testing. Before another observed session, verify fictional-only isolation and obtain a prospective owner-approved exception; authentication, recovery and deployment gates remain unverified. The owner must record final decision, rationale, next test and reversal trigger. No historical criteria have been rewritten.
+
+## December 13 executed metric query
+
+The owner successfully ran the decision query in Codespaces at `d98e82d`. [Terminal output and provenance](FEEDBACK.md#december-13-owner-executed-metric-query) are recorded verbatim. The query returned 3 sessions, 3 correct outcomes, 1 unaided cycle, 1 private-data request flag, 1 entry incident, and STOP for the guardrail and demo threshold. The request-field interpretation and study limitations remain as documented in FEEDBACK.md. This is measured evidence for the existing stop rule, not the owner's final resolution or verification of production access controls.
+
+## December 13, 2026 — final owner decision
+
+Giancarlo Martinez-Saldana explicitly selected **ITERATE for the fictional-data prototype** and **STOP for the real-world production release**. This is the owner's final product verdict for this iteration, not approval to deploy a new build or collect private data.
+
+The decision is supported by [observed user feedback and executed metrics](FEEDBACK.md), [owner reflection](SELF-REVIEW.md), and the [independent judgment comparison and resolution](INDEPENDENT-JUDGMENT.md). All three participants ultimately identified the correct list and monthly total, but only one completed the full cycle unaided, below the 3/3 threshold. One actual-data entry incident triggered the guardrail, and no participant reported being very disappointed if the app disappeared. The independent reviewer confirmed useful core behavior in source/stub checks but identified validation gaps and absent current production evidence. The owner agreed with the review's qualifications concerning renewal persistence, adoption, and privacy.
+
+**Next iteration recommendation (AI-prepared; implementation approval separate):** improve clarity of renewal instructions, validate monetary input, and add focused regression tests before expanding features. Verify the next candidate locally and only in an isolated fictional-data environment with prospective owner approval. Keep the original numeric gates in force. A change to the demo verdict requires evidence meeting the prospective usability and guardrail thresholds; a change to the production STOP requires verified authentication and per-user isolation, zero unauthorized cross-user access, passing tests, zero unresolved high/critical advisories, successful disposable recovery and appropriate rollback evidence. Stop again on a guardrail breach or newly discovered exposure. No gate is waived by this decision.
+
+The owner reported approximately 10 minutes spent on the independent Claude evaluation; see [DDR-007](DDR-007.md). The independent review did not verify a live release. Classroom submission is distinct from real-data release.

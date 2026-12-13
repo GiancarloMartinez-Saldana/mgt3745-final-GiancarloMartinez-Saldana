@@ -178,3 +178,7 @@ re-run live.
 ## December 11 candidate verification
 
 [Owner-run isolated tests](../docs/VERIFICATION-2026-12-11.md) passed 24/24, including F-01/F-05 and E-HW4-2. No new feature scope accepted. The last-deletion empty total remains blank; [kept-human candidate](../docs/HUMAN-BUILD-GUIDE.md) is reserved for owner implementation. Historical timing and browser results are not reclassified as fresh production evidence.
+
+## December 13 current candidate (DDR-006/008)
+
+The December 11 blank-total statement above is historical. The owner modified the dashboard to show $0.00 after a verified empty read and final deletion; see [DDR-006](../docs/DDR-006.md). Claude reported reproducing the empty result with a stub. DDR-008 adds regression coverage, not yet executed. **U-DDR008-1:** IF a submitted monthly price is not a finite USD number from $0.01 through $10,000 inclusive, with at most two decimal places, THEN THE SYSTEM SHALL reject it and explain the allowed range. **O-DDR008-2:** WHERE a user knows their next payment date, THE SYSTEM SHALL allow them to enter it optionally; otherwise the field may be blank. The interface now labels it Next payment date; the stored column remains renewal_date. F-01/F-05 remain the implemented scope; edit, recommendations and broader expenses remain deferred. No new production verdict is implied.

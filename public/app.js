@@ -94,6 +94,12 @@
     return true;
   }
 
+  function isValidPrice(price) {
+    return typeof price === "number" && Number.isFinite(price)
+      && price >= 0.01 && price <= 10000
+      && Number(price.toFixed(2)) === price;
+  }
+
   function formatPrice(price) {
     return price.toLocaleString(undefined, { style: 'currency', currency: 'USD' });
   }
@@ -111,9 +117,8 @@
     emptyState.hidden = notes.length > 0;
 
     const total = notes.reduce((sum, entry) => sum + entry.price, 0);
-    spendTotal.textContent = notes.length > 0
-      ? `Total monthly spend: ${formatPrice(total)}`
-      : '';
+    spendTotal.textContent =
+     `Total monthly spend: ${formatPrice(total)}`;
 
     notes.forEach((note, index) => {
       const listItem = document.createElement('li');
@@ -144,7 +149,7 @@
         const dateLine = document.createElement('time');
         dateLine.className = 'renewal-date';
         dateLine.dateTime = note.renewal_date;
-        dateLine.textContent = `Renews ${formatRenewalDate(note.renewal_date)}`;
+        dateLine.textContent = `Next payment: ${formatRenewalDate(note.renewal_date)}`;
         listItem.append(dateLine);
       }
 
@@ -165,6 +170,10 @@
     }
   }
 
+  for (const field of [noteInput, priceInput, renewalInput]) {
+    field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+  }
+
   noteForm.addEventListener('submit', async event => {
     event.preventDefault();
     const service = noteInput.value.trim();
@@ -179,8 +188,8 @@
       noteInput.focus();
       return;
     }
-    if (!Number.isFinite(price) || price <= 0) {
-      noteError.textContent = 'Enter a monthly price greater than 0.';
+    if (priceInput.validity.badInput || !isValidPrice(price)) {
+      noteError.textContent = 'Enter a monthly price from $0.01 to $10,000.00, with at most two decimal places.';
       priceInput.setAttribute('aria-invalid', 'true');
       saveStatus.textContent = '';
       priceInput.focus();

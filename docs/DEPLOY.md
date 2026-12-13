@@ -87,3 +87,7 @@ After owner review and merge: run `npm ci`, `npm test`, `npm audit`, initialize 
 ## December 11 evidence and Pages preparation
 
 [Actual test and audit transcript excerpts](VERIFICATION-2026-12-11.md). [Pages release instructions](PAGES-DEPLOYMENT.md), including expected URL and owner settings action. [Isolation alternatives](ISOLATION-OPTIONS.md) are proposals only. No live deployment performed.
+
+## December 13 current release status
+
+Historical November 12 deployment and audit counts remain valid for their dates only. The owner later committed Wrangler 4.173.1 and generated lockfile; December 11 upgrade returned 0 vulnerabilities after an earlier 3-high audit. DDR-008 expected replacement suite is 29 tests, pending owner execution. The existing public Worker and older shared D1 binding are not safe for private data; do not deploy or mutate them under this documentation approval. A classroom deployment requires separate owner approval and a verified fictional-only boundary. Current source, Pages activation, latest live smoke check, restoration and rollback remain unverified. See [DECISION-001](DECISION-001.md), [DDR-008](DDR-008.md), and [FINAL-CHECKLIST](FINAL-CHECKLIST.md). No remote schema changes required by DDR-008.

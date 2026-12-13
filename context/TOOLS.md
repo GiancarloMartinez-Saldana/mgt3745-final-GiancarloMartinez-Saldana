@@ -37,3 +37,7 @@ New user authentication requirements, vendor price/limit changes, a new package,
 ## December 11 dependency recheck
 
 Owner audit found 3 high findings in ws 8.21.0 via miniflare and Wrangler 4.161.0. Targeted upgrade in Codespaces to Wrangler 4.173.1 resolved audit findings (0); Miniflare 5.20261208.1, ws 8.23.1, 86 audited packages. Deprecated node-domexception warning tracked, not a failing audit. At inspection remote still pinned 4.161.0: update package and generated lockfile together. No vendor-wide current pricing or model check claimed. [Evidence](../docs/VERIFICATION-2026-12-11.md).
+
+## December 13 current dependency and evaluator reconciliation
+
+Owner committed the upgraded package and npm-generated lockfile in `96eef67084a92b8ebdfbdb63113560a5ffcd6dbb`; Wrangler 4.173.1 is the candidate direct dependency. The last owner-reported audit after that upgrade was zero findings, not a new audit of this correction. Older 4.161.0 results are historical. Claude was used for read-only independent judgment (owner-reported Sonnet 5.5 medium usage), not at runtime; see [DDR-007](../docs/DDR-007.md). ChatGPT final corrections are recorded in [DDR-008](../docs/DDR-008.md). No new runtime dependency is introduced.

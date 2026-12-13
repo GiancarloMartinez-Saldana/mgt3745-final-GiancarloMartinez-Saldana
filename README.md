@@ -2,9 +2,9 @@
 
 **One sentence:** A simple streaming subscription dashboard for people who want to list their services, see their combined monthly spending, and track optional renewal dates.
 
-**Application status:** Cloudflare Wrangler successfully deployed the final-project Worker and three static assets on November 12, 2026. Seven local Worker API tests passed and `npm audit` found zero vulnerabilities after updating Wrangler to 4.161.0. **Remote D1 presence verified:** `wrangler d1 execute mgt3745-entries --remote --command="SELECT name FROM sqlite_master WHERE type='table';"` returned the `entries` table, despite `wrangler d1 list` previously displaying zero in its table-count column. **Live browser smoke test passed (user-verified November 12, 2026): create a fictional subscription, refresh to confirm persistence, and delete it with the total updated.**  
-**Final-project deployed website:** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/  
-**Final-project API endpoint:** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/entries  
+**Historical deployment status (November 12; not the current candidate):** Cloudflare Wrangler successfully deployed the final-project Worker and three static assets on November 12, 2026. Seven local Worker API tests passed and `npm audit` found zero vulnerabilities after updating Wrangler to 4.161.0. **Remote D1 presence verified:** `wrangler d1 execute mgt3745-entries --remote --command="SELECT name FROM sqlite_master WHERE type='table';"` returned the `entries` table, despite `wrangler d1 list` previously displaying zero in its table-count column. **Live browser smoke test passed (user-verified November 12, 2026): create a fictional subscription, refresh to confirm persistence, and delete it with the total updated.**  
+**Historical final-project deployed website (fictional data only):** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/  
+**Historical final-project API endpoint (no private data):** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/entries  
 **Live API from HW5 (historical):** https://mgt3745-hw4.mgt3745-hw4-giancarlo.workers.dev/entries  
 
 ## What the project does
@@ -130,10 +130,43 @@ Run `npm test` with Node 22+ for isolated SQLite/DOM-double checks; for real loc
 - [Decision](docs/DECISION-001.md), [Feedback](docs/FEEDBACK.md), [Audit](docs/AUDIT.md), [Deploy](docs/DEPLOY.md), [Self-review](docs/SELF-REVIEW.md)
 - [Evals](evals/), [decision metric query](evals/queries/), [historical HW5 judgment](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/JUDGMENT.md)
 
-**Hours spent:** owner must supply actual hours; no measured total is available to the assistant. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
+**Hours spent:** approximately 17.5 personal hours, retrospectively estimated by the owner on December 13; see the breakdown below. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
 
 ## December 11 owner-executed verification and release preparation
 
-[Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile must be committed before claiming the remote branch passes the security gate. No new production deployment or user study verified.
+[Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile was subsequently committed in `96eef67084a92b8ebdfbdb63113560a5ffcd6dbb`. See the December 13 update below for the subsequent user study. No new production deployment verified.
 
 [Pages release guide](docs/PAGES-DEPLOYMENT.md) (expected URL, not verified) · [Isolation options](docs/ISOLATION-OPTIONS.md) · [Three-user study guide](docs/USER-STUDY-GUIDE.md) · [Kept-human candidate](docs/HUMAN-BUILD-GUIDE.md) · [Independent judgment preparation](docs/INDEPENDENT-JUDGMENT.md) · [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1).
+
+## December 13 owner-reported project time
+
+Retrospective estimate supplied by Giancarlo Martinez-Saldana, not a stopwatch measurement. These categories describe total personal effort to date and are not separate estimates of time saved through delegation.
+
+| Activity | Estimated hours |
+|---|---:|
+| Planning and research | 1 |
+| Development and coding | 3 |
+| AI prompting and delegation | 7 |
+| Troubleshooting | 3 |
+| Testing and interviews | 1.5 |
+| Documentation and GitHub management | 2 |
+| **Total** | **17.5** |
+
+AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The previously reported 75 minutes for DDR-006 are treated as included in these totals, not added again; the owner has not supplied task-by-task attribution. Actual net time savings for DDR-004/005 remain unmeasured. Their prospective savings estimates must not be reported as achieved savings.
+
+
+**December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.
+
+## Current candidate — December 13, 2026
+
+**Owner decision: ITERATE the fictional prototype; STOP real-data production release.** [Decision and reversal gates](docs/DECISION-001.md). The current source is a classroom prototype, not a private financial service. The historical deployed Worker is not proof that the newest candidate is deployed. [Pages release guide](docs/PAGES-DEPLOYMENT.md) describes the unverified Pages setup. Do not submit actual data to either public endpoint.
+
+- [DDR-006 guided human implementation and visual evidence](docs/DDR-006.md): zero total after final deletion, 24/24 owner-reported local tests; prior DDR commit timing and exact AI guidance disclosed.
+- [Three observed sessions and executed metric query](docs/FEEDBACK.md): 3/3 correct outcomes, 1/3 unaided, one actual-data incident, STOP. Two sessions predate remediation; exact tested versions and isolation unverified.
+- [Independent judgment](docs/INDEPENDENT-JUDGMENT.md), [DDR-007](docs/DDR-007.md), [Claude response](docs/CLAUDE-REVIEW-RESPONSE.md), [prompt](docs/CLAUDE-REVIEW-PROMPT.md), [evidence supplement](docs/INDEPENDENT-EVIDENCE.md): separate source/stub review, disagreements resolved by owner; not a full independent runtime test.
+- [DDR-008](docs/DDR-008.md): owner-authorized bounded corrections; price range $0.01–$10,000, cent precision, next-payment wording, input examples and five new regression tests. Expected 29 tests, execution pending. No new dependencies.
+- [Audit 2](docs/AUDIT.md): all 12 verdicts approved by owner December 13; corrections committed. [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) historical; second PR for remaining corrections to be linked on creation.
+- [Personal reflection and Homogenization Check](docs/SELF-REVIEW.md), [delegation ledger](docs/DDR-LOG.md), [final checklist](docs/FINAL-CHECKLIST.md). Estimated 17.5 personal hours and 22.5 counterfactual hours saved; not measured savings. Claude review took approximately ten minutes, not automatically added again.
+- Authentication, edit workflow, broader expenses, verified recovery and rollback remain deferred or unverified. The new implementation is not represented as a passed usability gate. No studio feedback supplied for this audit.
+
+Run `npm ci`, `npm test`, and `npm audit` on the corrected candidate. For real D1 checks use only a disposable local instance, never the public API. Owner approval is required for merge and any classroom deployment.

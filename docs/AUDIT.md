@@ -56,3 +56,24 @@ Owner must approve or amend each verdict, link the PR, and record actual verific
 ### December 11 supplemental audit facts (DDR-005)
 
 [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) contains the proposed changes. Read the existing [.github/prompts/audit.prompt.md](../.github/prompts/audit.prompt.md) and used its fact-gathering instruction text manually; not a Copilot slash invocation. PROJECT/USERS/FEATURES overlap on scope and users; STYLE/DESIGN/STANDARDS overlap on visual tokens; CLAUDE/AGENTS/STANDARDS overlap on rules; ARCHITECTURE/TOOLS/EVALS overlap on Worker, D1, Wrangler and verification; SKILLS references evidence across these files. Historical image links in STYLE/FEATURES are not current screenshots. TOOLS/EVALS now have dated audit results; old results remain historical. Owner must approve per-file verdicts and reconcile actual upgraded lockfile. [Verification](VERIFICATION-2026-12-11.md).
+
+## Audit 2 — December 13, 2026 (owner-approved)
+
+Reader: ChatGPT-assisted source/document review, with the separate Claude review of candidate 351dec6 and genuine owner observations. Owner explicitly approved every verdict and authorized five final corrections before DDR-008. This is a second dated audit, not a change to the timing of Audit 1. The December 11 table above records preparatory file-history dates and earlier proposals. Review base before corrections: ba585db7eaa23699111c961fbd0bc06162610e0d. The corrective context commit is [0b60b1d](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/commit/0b60b1dbff41359300bb02187f1073e47d3b8e03); implementation [3a856ef](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/commit/3a856efa12fba0aab0753677375bb55437707ba8).
+
+| File | Owner-approved verdict | Reason / action |
+|---|---|---|
+| [PROJECT](../context/PROJECT.md) | Keep | Bounded problem and measurable outcome, leading indicator, guardrail. Actual measures linked in README. |
+| [USERS](../context/USERS.md) | Keep | Keep historical problem interviews separate from actual new user sessions in FEEDBACK. |
+| [STYLE](../context/STYLE.md) | Keep | Canonical design tokens; Claude reports contrast calculations but no real accessibility testing. |
+| [STANDARDS](../context/STANDARDS.md) | Keep | SQL binding, safe rendering and error guidance still relevant; not access control. |
+| [FEATURES](../context/FEATURES.md) | Rewrite | Dated current addendum reconciles old empty-state claim and revised price/date EARS; preserves historical results. |
+| [ARCHITECTURE](../context/ARCHITECTURE.md) | Rewrite | Dated current topology; shared D1 trust boundary and unverified Pages deployment explicit. |
+| [TOOLS](../context/TOOLS.md) | Rewrite | Updated locked Wrangler version and evaluator provenance, no new runtime dependencies. |
+| [SKILLS](../context/SKILLS.md) | Keep | Grounded practices remain useful. |
+| [EVALS](../context/EVALS.md) | Rewrite | Append current user metrics, independent review, proposed 29-test suite and owner decision. |
+| [CLAUDE](../context/CLAUDE.md) | Keep | Existing boundaries and human accountability remain appropriate. |
+| [AGENTS](../context/AGENTS.md) | Rewrite | Explicit prior DDR, mirror checks, isolated tests and no indiscriminate staging. |
+| [DESIGN](../context/DESIGN.md) | Merge | Retain canonical STYLE pointer; no duplicate token definitions. |
+
+Five rewrites implemented as current dated addenda so older predictions and measurements are not retroactively altered. Merge verdict retains the existing pointer. First PR was merged; second PR to be linked after creation. The audit prompt was read and followed manually during preparation, not invoked as a Copilot slash command. Independent reviewer found additional gaps recorded in its full response; no studio feedback supplied. Actual execution of the new tests and release checks remains pending. Production STOP unchanged.

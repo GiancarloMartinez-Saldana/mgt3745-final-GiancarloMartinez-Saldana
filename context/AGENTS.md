@@ -21,3 +21,7 @@ Verify the authenticated Cloudflare account and existing D1 database before depl
 ## December 11 proposed verification workflow
 
 `npm test` now defaults to an isolated Node 22+ SQLite adapter and DOM/network doubles. Set API to the local Worker only for D1 integration. Do not treat these tests as production or independent judgment evidence.
+
+## December 13 current workflow
+
+Before a new delegated correction, commit a DDR. Maintain identical root/public HTML, CSS and JS; run npm ci, npm test, npm audit and, on a verified disposable local database, API=http://127.0.0.1:8787 npm test. Never point mutating tests at a public Worker. Keep the production STOP decision; owner approves any fictional-only deployment separately. Do not use git add . when local review bundles, logs or database files may be present. See [DDR-008](../docs/DDR-008.md) and [final checklist](../docs/FINAL-CHECKLIST.md).

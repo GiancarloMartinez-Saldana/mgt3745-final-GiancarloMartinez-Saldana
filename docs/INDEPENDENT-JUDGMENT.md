@@ -60,3 +60,7 @@ The owner explicitly agreed with all three comparison statements after reading C
 - Data privacy: the current application should not be trusted with private financial data until access controls are implemented.
 
 Evaluator: Claude, reported by the owner as "Sonnet 5.5 medium usage" (model label and setting not independently verified). Actual evaluation time was not supplied. No per-task realized savings claimed. The final product decision (ITERATE / STOP) remains for explicit owner approval; agreement on the three findings is not a deployment authorization.
+
+## December 13 — final owner decision and review effort
+
+Owner reported approximately 10 minutes (0.17 hours) for the Claude evaluation, including the review process. This is retrospective reported effort; the manual counterfactual for DDR-007 remains unknown, so no task-specific net savings are claimed. Do not automatically add this time to the earlier whole-project estimate because inclusion/overlap was not established. The owner explicitly approved ITERATE for the fictional prototype and STOP for the real-world production release. See [final owner decision](DECISION-001.md#december-13-2026--final-owner-decision). This closes the independent judgment resolution, not the outstanding deployment or technical verification gates.

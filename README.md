@@ -130,10 +130,26 @@ Run `npm test` with Node 22+ for isolated SQLite/DOM-double checks; for real loc
 - [Decision](docs/DECISION-001.md), [Feedback](docs/FEEDBACK.md), [Audit](docs/AUDIT.md), [Deploy](docs/DEPLOY.md), [Self-review](docs/SELF-REVIEW.md)
 - [Evals](evals/), [decision metric query](evals/queries/), [historical HW5 judgment](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/JUDGMENT.md)
 
-**Hours spent:** owner must supply actual hours; no measured total is available to the assistant. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
+**Hours spent:** approximately 17.5 personal hours, retrospectively estimated by the owner on December 13; see the breakdown below. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
 
 ## December 11 owner-executed verification and release preparation
 
 [Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile must be committed before claiming the remote branch passes the security gate. No new production deployment or user study verified.
 
 [Pages release guide](docs/PAGES-DEPLOYMENT.md) (expected URL, not verified) · [Isolation options](docs/ISOLATION-OPTIONS.md) · [Three-user study guide](docs/USER-STUDY-GUIDE.md) · [Kept-human candidate](docs/HUMAN-BUILD-GUIDE.md) · [Independent judgment preparation](docs/INDEPENDENT-JUDGMENT.md) · [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1).
+
+## December 13 owner-reported project time
+
+Retrospective estimate supplied by Giancarlo Martinez-Saldana, not a stopwatch measurement. These categories describe total personal effort to date and are not separate estimates of time saved through delegation.
+
+| Activity | Estimated hours |
+|---|---:|
+| Planning and research | 1 |
+| Development and coding | 3 |
+| AI prompting and delegation | 7 |
+| Troubleshooting | 3 |
+| Testing and interviews | 1.5 |
+| Documentation and GitHub management | 2 |
+| **Total** | **17.5** |
+
+AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The previously reported 75 minutes for DDR-006 are treated as included in these totals, not added again; the owner has not supplied task-by-task attribution. Actual net time savings for DDR-004/005 remain unmeasured. Their prospective savings estimates must not be reported as achieved savings.

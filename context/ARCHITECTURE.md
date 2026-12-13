@@ -166,3 +166,7 @@ The [DEPLOY.md](../docs/DEPLOY.md) runbook records the owner-approved procedure 
 ## December 11 proposed release topology (owner approval pending)
 
 GitHub Pages static HTML/CSS/JS → HTTPS final Cloudflare Worker → bound D1. Existing Worker static assets remain a same-origin alternative. No new identity architecture accepted; [options assessment](../docs/ISOLATION-OPTIONS.md) compares dedicated fictional sandbox, localStorage, bearer credentials and managed identity. CORS is not authentication. Pages deployment not verified.
+
+## December 13 current architecture and boundary
+
+The approved final correction is not a new identity architecture. Root HTML/CSS/JS mirror public/ assets; the Worker serves the same-origin prototype, while the Pages frontend is prepared to call the final Worker over HTTPS. Pages activation and latest deployment are not verified. The root route normally serves static assets; GET /entries is the list endpoint. Do not rely on historical line counts or Module 3 status labels. The existing D1 binding remains shared and unauthenticated; no new public mutation or deployment is authorized by the audit. Owner's final [ITERATE/STOP decision](../docs/DECISION-001.md) governs. A verified fictional-only isolated environment is required before further sessions.

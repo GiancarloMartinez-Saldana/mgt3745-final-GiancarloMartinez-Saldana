@@ -31,3 +31,23 @@ Owner responses supplied directly in chat; wording lightly organized by ChatGPT 
 **Evidence and security qualification (AI documentation note, not a change to the owner's answer):** The owner's confidence in a perceived private server is not verification of privacy. The current application lacks authentication and per-user separation; a Codespaces preview may be forwarded, and the actual study database binding and port visibility remain unverified. One actual-data entry incident triggered the STOP rule even though known records were reportedly removed. Do not enter private financial data in the current app. See [FEEDBACK.md](FEEDBACK.md), [DECISION-001.md](DECISION-001.md), and [DDR-006](DDR-006.md). Local functionality and production readiness are separate judgments.
 
 The technical checks in the preparation table above that were not directly answered remain pending personal judgment; the six answers here are the owner's initial assessment, not a completed independent comparison. A separate evaluator, prospective DDR, actual prompt, evidence, and comparison are still required.
+
+## December 13 — independent comparison (revised Claude review)
+
+[Full owner-supplied Claude response](CLAUDE-REVIEW-RESPONSE.md). The initial link-based review was rate-limited; the revised review used an attached pinned-source bundle. Claude reports source inspection, stub DOM/DB execution, JS comparison and contrast calculation. No full suite, real D1, live site, actual browser or screenshot inspection; exact model pending. Claude Code's historical HW5 involvement was disclosed. The owner's earlier answers remain unchanged.
+
+| Criterion | Owner (pre-review) | Claude (revised) | Comparison / evidence |
+|---|---|---|---|
+| Correct list and monthly total | Yes | Yes (candidate code) | Agreement on normal functionality; Claude reports empty $0.00 verified with stubs but extreme prices can distort totals. |
+| Optional renewal date and persistence | Yes | Partially | Owner's local observation versus missing current live round-trip evidence; older deployment does not prove current release. |
+| Intuitive use | Partially | Partially | Agreement; 1/3 completed all tasks unaided. |
+| Value sufficient for regular adoption | Partially | No / not demonstrated | Owner sees limited potential; observed interest and disappointment do not establish regular adoption. |
+| Private financial information | Conditional Yes locally, not publicly | No | Disagreement: local preview alone does not establish authentication or per-user isolation. Claude reports unauthenticated GET/DELETE in stubs, not a live attack. |
+| Production readiness | No | No | Agreement; missing access-control, recovery and latest deployment evidence, plus limited value. |
+| Input validation | Not separately judged | Partially | Reviewer reports acceptance of extreme and sub-cent prices and stale aria-invalid. |
+| Failed requests and truthful UI | Not separately judged | Yes | Reviewer reports a stub read failure shows uncertainty; test gaps remain. |
+| SQL and safe rendering | Not separately judged | Yes | Reviewer reports bound parameters and textContent; no real D1 test. |
+| Styling and accessibility | Not separately judged | Partially | Reviewer reports contrast calculation; no real assistive technology/browser verification. |
+| Deployment, recovery, rollback, RAT | Not separately judged | No | Historical deployment only; no latest production verification or recovery/rollback rehearsal established. |
+
+**Proposed resolution, not yet approved by owner:** Accept the distinction between local functionality and current production evidence, do not claim sustained adoption, and do not trust current app with private financial data. Retain ITERATE for fictional prototype and STOP for real-data rollout. Prioritize documentation corrections and a bounded validation/verification plan over feature expansion; new implementation requires its own prior delegation record. Exact evaluator model, time spent, owner disagreement resolution and final release decision pending. No claim that all rubric requirements passed.

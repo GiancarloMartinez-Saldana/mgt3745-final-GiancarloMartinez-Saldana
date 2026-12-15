@@ -15,3 +15,7 @@ Existing Worker URL (historical November verification): https://mgt3745-final-su
 5. Add the confirmed Pages URL prominently to README, update DEPLOY and EVALS with actual results. Until then no claim of Pages availability.
 
 No Pages setting, production release or remote D1 change was made by the assistant.
+
+## December 14 update
+
+PRs #1 and #2 have merged, and corrected local D1 integration passed 29/29. The old public Worker binds the same D1 as earlier HW5, with unverified historical data. Do not enable Pages against it or deploy the latest build on that binding for a new public demo. A proposed dedicated empty fictional-only D1 binding, prospective owner approval and release DDR/ADR are required before any new classroom deployment. No real financial data; CORS is not isolation. Pages and the latest Worker remain unverified.

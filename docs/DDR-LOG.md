@@ -52,4 +52,4 @@ AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The p
 
 | DDR | Tool | Net hours | Verification | Status |
 |---|---|---|---|---|
-| [008](DDR-008.md) | ChatGPT / GitHub | Estimated 2.5; actual unknown | [Owner 29/29 tests, audit 0](VERIFICATION-2026-12-13.md) | Implemented, PR #2 merged; local D1 and release pending |
+| [008](DDR-008.md) | ChatGPT / GitHub | Estimated 2.5; actual unknown | [Owner 29/29 tests, audit 0](VERIFICATION-2026-12-13.md) | Implemented, PR #2 merged; Dec 14 local D1 suite 29/29; release pending |

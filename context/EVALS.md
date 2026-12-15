@@ -123,3 +123,7 @@ The owner reported 24/24 isolated tests after DDR-006 and earlier real local Wor
 ## December 13 owner-run DDR-008 result
 
 [Actual verification](../docs/VERIFICATION-2026-12-13.md): clean install, 29/29 tests passed (676.186139 ms), zero vulnerabilities. All five new tests pass with isolated doubles/SQLite. Actual D1 integration of this revision and release checks still pending. Production STOP unchanged.
+
+## December 14 disposable local D1
+
+[Actual evidence](../docs/VERIFICATION-2026-12-13.md#december-14--disposable-local-d1-integration): 29/29 tests, 14 via local HTTP; initial startup command failed and was corrected without source changes. A fresh database initially returned 200 []. This is not a remote, recovery or access-control test. STOP unchanged.

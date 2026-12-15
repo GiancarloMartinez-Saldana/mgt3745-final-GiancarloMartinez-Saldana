@@ -3,8 +3,8 @@
 A simple dashboard for streaming subscribers who want to track their services, monthly costs and optional next-payment dates.
 
 **Classroom Worker:** https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/  
-**GitHub Pages:** expected https://giancarlomartinez-saldana.github.io/mgt3745-final-GiancarloMartinez-Saldana/ — activation and browser verification pending.  
-**Status:** dedicated classroom Worker deployed December 14, 2026; fictional data only. **Prototype ITERATE; real-data production STOP.**
+**GitHub Pages:** https://giancarlomartinez-saldana.github.io/mgt3745-final-GiancarloMartinez-Saldana/ — owner-verified December 14.  
+**Status:** dedicated classroom Worker and GitHub Pages live, owner-verified December 14, 2026; fictional data only. **Prototype ITERATE; real-data production STOP.**
 
 This is a shared, unauthenticated demonstration: anyone with API access can read, add or delete classroom records. Never enter private financial information. The new classroom database is separate from the historical HW5 database; it is not per-user isolation.
 
@@ -41,9 +41,10 @@ Open the forwarded port 8787 with private visibility. In a second terminal run `
 | Disappointment | 0 very, 1 somewhat, 2 not |
 | Historical RAT | Delegated builders did not establish server persistence against original Worker; assumption refuted, integrated feature repaired |
 | Product decision | ITERATE fictional prototype; STOP production/private-data release |
-| Pending | Live browser smoke, Pages activation/verification, final PR merge; no verified restore or rollback |
+| Live browser smoke | 7/7 owner-reported checks passed on both URLs, including cross-site persistence and deletion to zero |
+| Limitations | No verified restore, rollback or access controls |
 
-[Actual local verification](docs/VERIFICATION-2026-12-13.md) · [Deployment transcript](docs/DEPLOY.md#december-14-classroom-deployment-evidence) · [Decision](docs/DECISION-001.md) · [Feedback](docs/FEEDBACK.md) · [Rerunnable metric](evals/queries/README.md). User observations were on local previews, two before the final corrections; exact versions and isolation unverified. One participant entered actual data; owner reported removing known records, not independently verified. New dedicated classroom database avoids reusing historical data.
+[Actual local verification](docs/VERIFICATION-2026-12-13.md) · [Deployment transcript](docs/DEPLOY.md#december-14-classroom-deployment-evidence) · [Live browser evidence](docs/DEPLOY.md#december-14-owner-live-browser-verification) · [Decision](docs/DECISION-001.md) · [Feedback](docs/FEEDBACK.md) · [Rerunnable metric](evals/queries/README.md). User observations were on local previews, two before the final corrections; exact versions and isolation unverified. One participant entered actual data; owner reported removing known records, not independently verified. New dedicated classroom database avoids reusing historical data.
 
 ## Specification and process portfolio
 
@@ -58,7 +59,7 @@ Open the forwarded port 8787 with private visibility. In a second terminal run `
 | Delegation | [DDR ledger](docs/DDR-LOG.md), [004](docs/DDR-004.md), [005](docs/DDR-005.md), [006](docs/DDR-006.md), [007](docs/DDR-007.md), [008](docs/DDR-008.md), [009](docs/DDR-009.md), [010](docs/DDR-010.md) |
 | Human contribution | [Guided human edit](docs/DDR-006.md), [three observations](docs/FEEDBACK.md), [self-review and Homogenization Check](docs/SELF-REVIEW.md) |
 | Independent review | [Prompt](docs/CLAUDE-REVIEW-PROMPT.md), [evidence](docs/INDEPENDENT-EVIDENCE.md), [full response](docs/CLAUDE-REVIEW-RESPONSE.md), [owner comparison](docs/INDEPENDENT-JUDGMENT.md) |
-| Audits and workflow | [AUDIT](docs/AUDIT.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [PR #2](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/2), [root pointer](AGENTS.md), [Copilot pointer](.github/copilot-instructions.md), [audit prompt](.github/prompts/audit.prompt.md), [DDR prompt](.github/prompts/ddr.prompt.md), [PR template](.github/pull_request_template.md) |
+| Audits and workflow | [AUDIT](docs/AUDIT.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [PR #2](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/2), [PR #3](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/3), [root pointer](AGENTS.md), [Copilot pointer](.github/copilot-instructions.md), [audit prompt](.github/prompts/audit.prompt.md), [DDR prompt](.github/prompts/ddr.prompt.md), [PR template](.github/pull_request_template.md) |
 | Deployment and verification | [DEPLOY](docs/DEPLOY.md), [Pages](docs/PAGES-DEPLOYMENT.md), [Dec 11 verification](docs/VERIFICATION-2026-12-11.md), [Dec 13–14 verification](docs/VERIFICATION-2026-12-13.md), [final checklist](docs/FINAL-CHECKLIST.md) |
 
 ## Hours and AI use

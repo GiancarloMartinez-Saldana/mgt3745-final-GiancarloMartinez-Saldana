@@ -19,3 +19,7 @@ No Pages setting, production release or remote D1 change was made by the assista
 ## December 14 update
 
 PRs #1 and #2 have merged, and corrected local D1 integration passed 29/29. The old public Worker binds the same D1 as earlier HW5, with unverified historical data. Do not enable Pages against it or deploy the latest build on that binding for a new public demo. A proposed dedicated empty fictional-only D1 binding, prospective owner approval and release DDR/ADR are required before any new classroom deployment. No real financial data; CORS is not isolation. Pages and the latest Worker remain unverified.
+
+## December 14 deployment handoff
+
+The owner authorized the isolated fictional-data classroom exception (DDR-009/ADR-003) and successfully deployed https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/ against the new classroom D1. Root and public JS now target the new hostname; 29/29 tests passed. Merge the final release PR before enabling Pages on main. Verify actual live URLs and synthetic CRUD, never use historical endpoint. [Evidence](DEPLOY.md#december-14-classroom-deployment-evidence). Pages not yet verified.

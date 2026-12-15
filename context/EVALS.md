@@ -119,3 +119,17 @@ Historical results above remain unchanged. New tests in `evals/` cover Worker ha
 ## December 13 current evaluation and owner verdict
 
 The owner reported 24/24 isolated tests after DDR-006 and earlier real local Worker integration of the 24-test suite (13 API tests over HTTP, remaining fixture/double/direct). The latter precedes the current corrections. [DDR-006](../docs/DDR-006.md) contains visual checks. The [three-session feedback query](../docs/FEEDBACK.md#december-13-owner-executed-metric-query) returned 3 correct outcomes, 1 unaided cycle, 1 actual-data incident and STOP. The [independent Claude review](../docs/CLAUDE-REVIEW-RESPONSE.md) inspected source and reported stub checks; it did not execute npm test or verify production. Owner resolved disagreements and selected [ITERATE/STOP](../docs/DECISION-001.md). DDR-008 adds five tests (expected suite count 29, pending execution), for empty/final-delete, invalid price and field state, failed save/delete and API price bounds; mirror check expanded to HTML/CSS. The original seven-test gate permits a documented replacement suite; require all current tests passing, plus isolated local D1, before considering classroom deployment. No actual private-data use, restore, rollback or latest deployed smoke test verified. Preserve the historical RAT and stake; do not present them as newly pre-registered.
+
+## December 13 owner-run DDR-008 result
+
+[Actual verification](../docs/VERIFICATION-2026-12-13.md): clean install, 29/29 tests passed (676.186139 ms), zero vulnerabilities. All five new tests pass with isolated doubles/SQLite. Actual D1 integration of this revision and release checks still pending. Production STOP unchanged.
+
+## December 14 disposable local D1
+
+[Actual evidence](../docs/VERIFICATION-2026-12-13.md#december-14--disposable-local-d1-integration): 29/29 tests, 14 via local HTTP; initial startup command failed and was corrected without source changes. A fresh database initially returned 200 []. This is not a remote, recovery or access-control test. STOP unchanged.
+
+## December 14 consolidated RAT and production verdict
+
+**Historical RAT: refuted for the delegated page-only builders** — neither established durable server storage against the original Worker; the integrated HW5 repair subsequently added Worker/schema support. The historical Stake resolutions above stand unchanged; the original pre-build commit belongs to HW5, not the final repo. The final candidate's local HTTP tests verify stored optional dates and deletion, not independent live browser behavior. Current product hypothesis (useful tracking): limited evidence; 3/3 correct outcomes, 1/3 fully unaided, 0 very disappointed. No new preregistered RAT is claimed.
+
+**Production verdict: STOP** (owner-approved); **fictional prototype: ITERATE**. One actual-data incident and missing authentication/isolation fail the guardrail. Separate classroom deployment approved under ADR-003/DDR-009 is not a SHIP decision. Dec 14 default suite 29/29, audit 0; prior local D1 suite 29/29 (14 HTTP checks). New Worker and dedicated binding confirmed by owner deployment transcript. Live smoke, Pages, restoration and rollback not yet verified. See [DECISION-001](../docs/DECISION-001.md), [FEEDBACK](../docs/FEEDBACK.md), [DEPLOY](../docs/DEPLOY.md), [independent judgment](../docs/INDEPENDENT-JUDGMENT.md).

@@ -2,8 +2,8 @@
   'use strict';
 
   // HW4: subscriptions now live in Cloudflare D1 behind the Worker (ADR-002).
-  // DDR-004: GitHub Pages and other static previews must use the final Worker, not HW4.
-  const deployedApi = 'https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev';
+  // DDR-009: static previews use the dedicated classroom Worker, never historical D1.
+  const deployedApi = 'https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev';
   // Use the local Worker when this page is opened from Live Server.
   // Codespaces forwards each port to its own https://...-PORT.app.github.dev host;
   // the browser cannot use 127.0.0.1 to reach the Codespace from your computer.

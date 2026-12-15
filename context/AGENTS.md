@@ -4,7 +4,7 @@ Updated November 14, 2026 (after the November 12 snapshot).
 
 ## Setup and checks
 
-The actual Worker entry point is root `worker.js`, and the deployed static files are under `public/`. Install locked dependencies with `npm ci`. Initialize local-only D1 with `npx wrangler d1 execute mgt3745-entries --local --file=schema.sql`; run `npm run dev` and open port 8787. With that local Worker running, run `API=http://127.0.0.1:8787 npm test`, then `npm audit`.
+The actual Worker entry point is root `worker.js`, and the deployed static files are under `public/`. Install locked dependencies with `npm ci`. Initialize local-only D1 with `npm run db:schema`; run `npm run dev` and open port 8787. With that local Worker running, run `API=http://127.0.0.1:8787 npm test`, then `npm audit`.
 
 ## Human responsibility and secrets
 
@@ -25,3 +25,7 @@ Verify the authenticated Cloudflare account and existing D1 database before depl
 ## December 13 current workflow
 
 Before a new delegated correction, commit a DDR. Maintain identical root/public HTML, CSS and JS; run npm ci, npm test, npm audit and, on a verified disposable local database, API=http://127.0.0.1:8787 npm test. Never point mutating tests at a public Worker. Keep the production STOP decision; owner approves any fictional-only deployment separately. Do not use git add . when local review bundles, logs or database files may be present. See [DDR-008](../docs/DDR-008.md) and [final checklist](../docs/FINAL-CHECKLIST.md).
+ 
+## December 14 current configuration
+
+Root config targets dedicated classroom Worker/D1 only; use a disposable local persist directory as in README. No historical remote commands. Deployment needs owner approval; production STOP remains. See ADR-003 and DDR-009.

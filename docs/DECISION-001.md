@@ -67,3 +67,7 @@ The decision is supported by [observed user feedback and executed metrics](FEEDB
 **Next iteration recommendation (AI-prepared; implementation approval separate):** improve clarity of renewal instructions, validate monetary input, and add focused regression tests before expanding features. Verify the next candidate locally and only in an isolated fictional-data environment with prospective owner approval. Keep the original numeric gates in force. A change to the demo verdict requires evidence meeting the prospective usability and guardrail thresholds; a change to the production STOP requires verified authentication and per-user isolation, zero unauthorized cross-user access, passing tests, zero unresolved high/critical advisories, successful disposable recovery and appropriate rollback evidence. Stop again on a guardrail breach or newly discovered exposure. No gate is waived by this decision.
 
 The owner reported approximately 10 minutes spent on the independent Claude evaluation; see [DDR-007](DDR-007.md). The independent review did not verify a live release. Classroom submission is distinct from real-data release.
+
+## December 14 owner classroom deployment exception
+
+The owner explicitly authorized a fictional-data-only classroom deployment using a dedicated database and reaffirmed production STOP. This is not a SHIP verdict, new user-study approval, or permission to reuse historical data. See [ADR-003](ADR-003.md) and [DDR-009](DDR-009.md). Implementation and verification pending; retain all prior gate results.

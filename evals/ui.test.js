@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
 const rootSource = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const usd = value => value.toLocaleString(undefined, { style: "currency", currency: "USD" });
-const finalApi = "https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev";
+const finalApi = "https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev";
 function element() {
   return {
     value: "", textContent: "", hidden: false, children: [], handlers: {},

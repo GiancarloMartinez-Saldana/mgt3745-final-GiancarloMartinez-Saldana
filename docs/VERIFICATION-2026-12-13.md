@@ -68,3 +68,7 @@ access-control-allow-methods: GET, POST, DELETE, OPTIONS
 ```
 
 14 API tests exercised local Wrangler/D1 via HTTP; 15 others used fixtures, DOM/network doubles or direct error handlers. This confirms local integration for the corrected candidate, not production access control or a real browser check. The initial fresh database response contained no rows; it does not verify deletion of actual participant records from any earlier database. Final post-test empty response not yet supplied. No remote database operation or deployment was performed in this verification. The existing shared D1 remains outside the approved fictional-only release boundary; production STOP unchanged.
+
+### December 14 post-integration cleanup check
+
+Owner repeated `curl -i http://127.0.0.1:8791/entries` after the integration suite: HTTP/1.1 200 OK, Content-Length: 2, Content-Type: application/json, Cache-Control: no-store, response body `[]`. The disposable local database was empty after test cleanup. This does not verify deletion of earlier participant records from any other database. Owner fast-forwarded to 1605cd30372e70d703386428aa093a63ff51216e; git status --short reported only an untracked temporary claude-review-bundle.txt, which must not be committed. No new deployment approval received at this point.

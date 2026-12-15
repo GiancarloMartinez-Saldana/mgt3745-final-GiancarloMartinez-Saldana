@@ -124,3 +124,23 @@ Live initial empty state, synthetic save/reload/delete, Pages activation, and cu
 Worker: https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/
 
 The current root wrangler.toml binds only the dedicated classroom D1, mgt3745-classroom-entries (1f43e92c-ae52-4277-85f7-62f495daef2f). Historical Worker and database commands above are retained as dated evidence, **not instructions to execute now**. Do not access or mutate historical resources. From a clean checkout, use npm ci, npm test, npm audit; initialize a disposable local database with `npx wrangler d1 execute mgt3745-classroom-entries --local --persist-to "$TEST_DB" --file=schema.sql` after setting TEST_DB=$(mktemp -d /tmp/mgt3745-demo.XXXXXX). Start Wrangler local with the same persist path. For an authorized classroom redeploy, verify account and exact config, run tests, then npx wrangler deploy. Schema was already initialized December 14; no migration needed. No runtime secrets required. Authentication credentials stay outside Git. Never execute remote schema commands on historical bindings. Pages setup pending; see [Pages](PAGES-DEPLOYMENT.md). Live browser smoke and recovery/rollback remain unverified. Production STOP unchanged.
+
+## December 14 owner live browser verification
+
+Following PR #3 merge (08494859ee3529cafb904501f4b2a5e18600c6d6), the owner reported all seven checks passed:
+
+| Check | Result |
+|---|---|
+| Both websites load correctly | Passed |
+| Initial total displays $0.00 | Passed |
+| Add Demo Stream for $12.99 with a next payment date | Passed |
+| Monthly total updates correctly | Passed |
+| Subscription persists after refreshing | Passed |
+| Subscription appears on both websites | Passed |
+| Delete subscription and confirm total returns to $0.00 | Passed |
+
+Pages: https://giancarlomartinez-saldana.github.io/mgt3745-final-GiancarloMartinez-Saldana/
+
+Worker: https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/
+
+Owner-reported browser smoke, not independent execution or a new observed-user study. Exact date entered, browser, screenshots and post-deletion refresh were not supplied. No recovery, rollback or access controls verified. Fictional prototype ITERATE; real-data production STOP unchanged.

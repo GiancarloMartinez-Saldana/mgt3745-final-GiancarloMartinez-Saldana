@@ -170,3 +170,15 @@ GitHub Pages static HTML/CSS/JS → HTTPS final Cloudflare Worker → bound D1. 
 ## December 13 current architecture and boundary
 
 The approved final correction is not a new identity architecture. Root HTML/CSS/JS mirror public/ assets; the Worker serves the same-origin prototype, while the Pages frontend is prepared to call the final Worker over HTTPS. Pages activation and latest deployment are not verified. The root route normally serves static assets; GET /entries is the list endpoint. Do not rely on historical line counts or Module 3 status labels. The existing D1 binding remains shared and unauthenticated; no new public mutation or deployment is authorized by the audit. Owner's final [ITERATE/STOP decision](../docs/DECISION-001.md) governs. A verified fictional-only isolated environment is required before further sessions.
+
+## December 14 actual classroom topology
+
+```mermaid
+flowchart LR
+ P[GitHub Pages - pending activation] -->|HTTPS JSON| W[Classroom Worker - deployed]
+ B[Worker-hosted browser] -->|same origin| W
+ W -->|DB binding, parameterized SQL| D[(Dedicated classroom D1)]
+ H[(Historical D1 - not accessed)]
+```
+
+Worker https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/ uses dedicated classroom D1, separate from historical HW5. No authentication; all classroom entries shared. No private data. Pages not verified. See [ADR-003](../docs/ADR-003.md). Previous diagrams are historical.

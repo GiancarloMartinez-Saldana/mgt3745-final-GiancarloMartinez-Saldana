@@ -1,35 +1,21 @@
-# Final submission checklist — December 11 (AI-generated under DDR-005)
+# Final submission checklist — December 14
 
-This is a remediation checklist, not a completed attestation.
+| Requirement | Evidence / status |
+|---|---|
+| Public repo and required context/pointers | Confirmed on remediation branch; main needs final merge |
+| Scope, architecture, sourcing | F-01/F-05, ADRs 001–003, sourcing audit |
+| Hand-built Must-be | Guided owner edit documented in DDR-006; late commit and instructor qualification caveat |
+| Delegation | DDRs 004–010, historical HW5 links; actual task savings unknown where unmeasured |
+| RAT, Stake, error log, production verdict | EVALS; historical HW5 provenance, STOP |
+| Code tests and query | 29/29 default and local D1; 0 vulnerabilities; actual query 3/1/STOP |
+| Three users and disappointment | FEEDBACK; 3 consenting local-preview observations, 0 very/1 somewhat/2 not; guardrail breach |
+| Decision criteria and resolution | DECISION-001; historical criteria after first demo, before measured sessions; owner ITERATE/STOP |
+| Independent judgment | Claude response and owner resolution; no full independent runtime test |
+| Two audits and PRs | AUDIT; first late; PRs 1 and 2 merged |
+| Current Worker | Dedicated fictional-only deployment confirmed by transcript |
+| Pages and live smoke | Pending owner verification |
+| README | Consolidated current instructions and evidence index |
+| Self-review | Seven criteria and owner Homogenization Check; no studio feedback supplied |
+| Final merge/submission | Pending owner approval and Canvas submission |
 
-- Review branch diff, run `npm ci`, `npm test`, `npm audit`; retain actual terminal output.
-- Run real local D1 integration; verify both deployment URLs after owner-approved release.
-- Personally implement and commit one Must-be EARS row in Codespaces, with prior kept-human DDR and reason; do not attribute generated code to yourself.
-- Observe three distinct consenting users with fictional data, record role only, exact disappointment answer and outcome/leading/guardrail counts. Never enter private records in shared D1.
-- Run the decision query after entering real measurements; resolve the decision personally.
-- Obtain independent judgment grading using raw evidence and source, under a new prior DDR if delegating to another tool.
-- Approve Audit 2 verdicts and link actual PR; record studio feedback if available.
-- Record actual hours and net savings, resolve DDR outcomes, write personal Homogenization Check, production verdict, and final decision.
-- Verify README links and live URLs, then submit repository URL to Canvas by December 14, 11:59 PM ET.
-
-Historical timing gaps cannot be backdated. No AI model is called by the product. Shared D1 remains unauthenticated; no private data rollout. No production checks or human observations were performed during this session.
-
-## December 11 progress
-
-24/24 tests twice and local upgraded audit 0 verified by owner. Commit/push actual npm package and lockfile, pull this documentation update, rerun local D1 tests. Pages prepared, not enabled. See [release guide](PAGES-DEPLOYMENT.md), [human build](HUMAN-BUILD-GUIDE.md), [user study](USER-STUDY-GUIDE.md), [independent judgment](INDEPENDENT-JUDGMENT.md). Obtain prior DDR for any new grader or architecture delegation. Owner approval and final decision remain outstanding.
-
-## December 13 current status
-
-- [x] Owner supplied three observed sessions and answered disappointment question; protocol deviation and version limits documented.
-- [x] Owner executed metric query, resolved independent review disagreements, provided reflection, estimated hours and final ITERATE/STOP decision.
-- [x] Guided human change and DDR-006 evidence documented; instructor qualification and original commit-timing limitation remain.
-- [x] Owner approved all 12 Audit 2 verdicts; approved context corrections committed.
-- [x] DDR-008 committed before bounded code corrections; five new tests written.
-- [x] Owner ran fresh npm ci, npm test (29/29), npm audit (0); [evidence](VERIFICATION-2026-12-13.md).
-- [x] Disposable local D1 initialized and 29/29 integration suite passed December 14; [evidence](VERIFICATION-2026-12-13.md#december-14--disposable-local-d1-integration). Earlier participant-record purge remains unverified; do not inspect unrelated records.
-- [x] [Second PR](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/2) confirmed merged; merge timing relative to test execution not established.
-- [x] Owner approved dedicated fictional-only classroom deployment; new D1 and Worker binding confirmed, 29/29 tests and audit zero before deploy. [Evidence](DEPLOY.md#december-14-classroom-deployment-evidence).
-- [ ] Verify live Worker and Pages synthetic browser workflow; merge final release evidence to main.
-- [ ] Final rubric and link review; submit repository URL before December 14, 11:59 PM ET.
-
-No production launch, recovery rehearsal or rollback claimed. Dedicated classroom Worker deployment confirmed December 14; browser and Pages verification pending. Task-specific DDR-004/005/008 realized net savings not established. Actual studio feedback not supplied.
+Do not claim a production SHIP, successful recovery or rollback, or independent full test execution. No new application code needed for this documentation pass. Before deadline: review/merge final PR; activate Pages on main/root; confirm both current URLs and synthetic browser flow, clean up only your test entry; record actual results; submit repository URL. If a required check is not completed, disclose it rather than invent evidence.

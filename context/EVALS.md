@@ -127,3 +127,9 @@ The owner reported 24/24 isolated tests after DDR-006 and earlier real local Wor
 ## December 14 disposable local D1
 
 [Actual evidence](../docs/VERIFICATION-2026-12-13.md#december-14--disposable-local-d1-integration): 29/29 tests, 14 via local HTTP; initial startup command failed and was corrected without source changes. A fresh database initially returned 200 []. This is not a remote, recovery or access-control test. STOP unchanged.
+
+## December 14 consolidated RAT and production verdict
+
+**Historical RAT: refuted for the delegated page-only builders** — neither established durable server storage against the original Worker; the integrated HW5 repair subsequently added Worker/schema support. The historical Stake resolutions above stand unchanged; the original pre-build commit belongs to HW5, not the final repo. The final candidate's local HTTP tests verify stored optional dates and deletion, not independent live browser behavior. Current product hypothesis (useful tracking): limited evidence; 3/3 correct outcomes, 1/3 fully unaided, 0 very disappointed. No new preregistered RAT is claimed.
+
+**Production verdict: STOP** (owner-approved); **fictional prototype: ITERATE**. One actual-data incident and missing authentication/isolation fail the guardrail. Separate classroom deployment approved under ADR-003/DDR-009 is not a SHIP decision. Dec 14 default suite 29/29, audit 0; prior local D1 suite 29/29 (14 HTTP checks). New Worker and dedicated binding confirmed by owner deployment transcript. Live smoke, Pages, restoration and rollback not yet verified. See [DECISION-001](../docs/DECISION-001.md), [FEEDBACK](../docs/FEEDBACK.md), [DEPLOY](../docs/DEPLOY.md), [independent judgment](../docs/INDEPENDENT-JUDGMENT.md).

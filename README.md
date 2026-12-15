@@ -1,174 +1,74 @@
 # Streaming Subscription Cost Tracker — MGT 3745 Final
 
-**Current classroom deployment (December 14):** https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/ — fictional data only. Worker deployment and dedicated D1 binding confirmed; live browser smoke and GitHub Pages verification pending. [Current release evidence](docs/DEPLOY.md#december-14-classroom-deployment-evidence). **Production STOP; prototype ITERATE.**
+A simple dashboard for streaming subscribers who want to track their services, monthly costs and optional next-payment dates.
 
-**One sentence:** A simple streaming subscription dashboard for people who want to list their services, see their combined monthly spending, and track optional renewal dates.
+**Classroom Worker:** https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/  
+**GitHub Pages:** expected https://giancarlomartinez-saldana.github.io/mgt3745-final-GiancarloMartinez-Saldana/ — activation and browser verification pending.  
+**Status:** dedicated classroom Worker deployed December 14, 2026; fictional data only. **Prototype ITERATE; real-data production STOP.**
 
-**Historical deployment status (November 12; not the current candidate):** Cloudflare Wrangler successfully deployed the final-project Worker and three static assets on November 12, 2026. Seven local Worker API tests passed and `npm audit` found zero vulnerabilities after updating Wrangler to 4.161.0. **Remote D1 presence verified:** `wrangler d1 execute mgt3745-entries --remote --command="SELECT name FROM sqlite_master WHERE type='table';"` returned the `entries` table, despite `wrangler d1 list` previously displaying zero in its table-count column. **Live browser smoke test passed (user-verified November 12, 2026): create a fictional subscription, refresh to confirm persistence, and delete it with the total updated.**  
-**Historical final-project deployed website (fictional data only):** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/  
-**Historical final-project API endpoint (no private data):** https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/entries  
-**Live API from HW5 (historical):** https://mgt3745-hw4.mgt3745-hw4-giancarlo.workers.dev/entries  
+This is a shared, unauthenticated demonstration: anyone with API access can read, add or delete classroom records. Never enter private financial information. The new classroom database is separate from the historical HW5 database; it is not per-user isolation.
 
-## What the project does
+## See it work
 
-Users can manually enter a streaming service, a monthly price, and optionally a renewal date; see their saved subscriptions and monthly total; and delete an entry. The browser talks to a Cloudflare Worker backed by a Cloudflare D1 SQLite database. This project deliberately does not access bank accounts or automatically cancel subscriptions.
+[Owner-recorded local refresh GIF](docs/img/DDR-006-refresh.gif) · [Empty dashboard](docs/img/DDR-006-empty-dashboard.png) · [Added subscription](docs/img/DDR-006-subscription-added.png) · [Deleted subscription](docs/img/DDR-006-subscription-deleted.png) · [Server failure](docs/img/DDR-006-server-failure.png).
 
-**Privacy warning:** The current prototype has no authentication or per-user data separation. Every record is stored in one shared database, and anyone with the Worker URL could read, create, or delete entries. **Use fictional data only. Do not enter real account or private financial information.**
+These visuals show the December 12 local candidate, not the December 14 live deployment. To try the current classroom build, use a fictional service and price, optionally choose the next payment date, save, refresh, then delete only your own test entry. Stop if unexpected records appear; do not inspect or remove others' data.
 
-## Origin and scope
+## Run locally
 
-This final project reuses the [HW5 subscription tracker](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5), including its renewal-date feature, worker API, database schema/migration, and test suite. The HW5 README reports 7/7 API tests passing in October 2026. The transferred final repository was **independently retested** on November 12, 2026: **7/7 local API tests passed**.
-
-## See It Work
-
-The [HW5 demonstration](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5#see-it-work) shows the prior prototype. The final-project Worker and frontend were deployed to https://mgt3745-final-subscriptions.mgt3745-hw4-giancarlo.workers.dev/ (Wrangler confirmed upload of three static files). **The remote `entries` table exists, and user-reported live browser smoke tests passed for create, persistence after refresh, and delete with updated total (November 12, 2026).** The temporary Codespaces preview worked using Wrangler's same-origin static assets on port 8787.
-
-## How to run the transferred project
-
-From a fresh Codespace, in repository root:
+Use Node 22+ in a clean Codespace. No Cloudflare login is needed for the default tests.
 
 ```bash
 npm ci
-npm ls --all
+npm test
 npm audit
-npx wrangler login --device
+TEST_DB=$(mktemp -d /tmp/mgt3745-demo.XXXXXX)
+npx wrangler d1 execute mgt3745-classroom-entries --local --persist-to "$TEST_DB" --file=schema.sql
+npx wrangler dev --local --persist-to "$TEST_DB" --port 8787
 ```
 
-The `wrangler.toml` file points to the **existing HW5 D1 database**. Do not run `npm run db:schema` and `npm run db:migrate` blindly against that production database: the renewal-date migration has already been documented as executed for HW5, and attempting it twice can fail. Inspect the current schema first. Use a local D1 database for experiments.
+Open the forwarded port 8787 with private visibility. In a second terminal run `API=http://127.0.0.1:8787 npm test`. Keep tests on the disposable local database, never the public API. The [deployment guide](docs/DEPLOY.md) documents authorized classroom release steps and historical evidence; [Pages guide](docs/PAGES-DEPLOYMENT.md) covers GitHub Pages. The product has no runtime AI calls, model keys or paid AI integration.
 
-For a local sandbox, run:
+## Current evidence and verdicts
 
-```bash
-npx wrangler d1 execute mgt3745-entries --local --file=schema.sql
-npm run dev
-```
-
-The Worker now serves the dashboard and API together from **port 8787** (configured with `[assets] directory = "./public"` in `wrangler.toml`). Open the Codespaces forwarded port 8787 in a browser rather than using Live Server on port 5500. The same-origin setup avoids cross-port browser authorization issues.
-
-Run the API tests only once the local Worker is actually running:
-
-```bash
-API=http://127.0.0.1:8787 npm test
-```
-
-**Deployment note:** The final-project Worker and static dashboard are **already deployed** to the URL above. The deployed `public/app.js` calls the Worker API on its **same origin**, so it does not use the historical HW5 fallback URL for this public website. Its fallback `deployedApi` constant remains for pages opened from other unrecognized hosts; do not use that URL to verify the final deployment. The remote D1 database is the same database previously configured for HW5; the `entries` table exists. Use fictional data only.
-
-**Exit step verified on November 12, 2026 (Central):** `npx wrangler d1 export mgt3745-entries --local --output=backup.sql` succeeded; the resulting 641-byte file contained `CREATE TABLE entries (`. This proves the **local D1 export step only**, not a remote export or restored database. Do not commit `backup.sql`.
-
-## The Record
-
-| Artifact | Link |
+| Evidence | Result |
 |---|---|
-| Problem and measures | [context/PROJECT.md](context/PROJECT.md) |
-| Users and jobs | [context/USERS.md](context/USERS.md) |
-| Features and EARS rows | [context/FEATURES.md](context/FEATURES.md) |
-| Architecture | [context/ARCHITECTURE.md](context/ARCHITECTURE.md) |
-| Final project decision | [docs/ADR-001.md](docs/ADR-001.md) |
-| **Sourcing Audit** | **[docs/SOURCING-AUDIT.md](docs/SOURCING-AUDIT.md)** |
-| **Dependency ledger** | **[context/TOOLS.md](context/TOOLS.md)** |
-| Historical HW5 evaluations | [context/EVALS.md](context/EVALS.md) |
-| AI delegation log | [docs/DDR-LOG.md](docs/DDR-LOG.md) |
-| Historical HW5 delegation | [HW5 DDRs](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/tree/main/docs) |
-| **Deployment steps and verification** | [docs/DEPLOY.md](docs/DEPLOY.md) |
-| **Deployment decision** | [docs/ADR-002.md](docs/ADR-002.md) |
+| Automated tests | 29/29 passed on deployed source candidate before deployment |
+| Local D1 integration | 29/29 on preceding functionally equivalent candidate; 14 HTTP tests, 15 fixtures/doubles/direct checks; cleanup empty |
+| Dependency audit | 0 vulnerabilities reported before deployment |
+| Classroom deployment | Wrangler confirmed 3 assets, new D1 binding, version 94ee709c-6592-49be-9b02-98e9c2c223dd |
+| User outcome / leading indicator / guardrail | 3/3 correct; 1/3 unaided; 1 actual-data incident, STOP |
+| Disappointment | 0 very, 1 somewhat, 2 not |
+| Historical RAT | Delegated builders did not establish server persistence against original Worker; assumption refuted, integrated feature repaired |
+| Product decision | ITERATE fictional prototype; STOP production/private-data release |
+| Pending | Live browser smoke, Pages activation/verification, final PR merge; no verified restore or rollback |
 
-## November 17 Milestone Check-In — eight-item reading map
+[Actual local verification](docs/VERIFICATION-2026-12-13.md) · [Deployment transcript](docs/DEPLOY.md#december-14-classroom-deployment-evidence) · [Decision](docs/DECISION-001.md) · [Feedback](docs/FEEDBACK.md) · [Rerunnable metric](evals/queries/README.md). User observations were on local previews, two before the final corrections; exact versions and isolation unverified. One participant entered actual data; owner reported removing known records, not independently verified. New dedicated classroom database avoids reusing historical data.
 
-**Snapshot policy:** The assignment says the professor reviews the repository at **November 12, 2026, 11:59 PM ET** even though the check-in is listed for **Tuesday, November 17**. Files/updates added after the snapshot are **remediation evidence**, not retroactive evidence for the snapshot. **Nothing is submitted separately** for this 0-point check-in; the professor plans to leave a GitHub Issue. Reply in that Issue with actual follow-up commit links, then close it after the feedback is addressed.
+## Specification and process portfolio
 
-| Item the professor checks | One-click evidence | Current and historical limitations |
-|---|---|---|
-| 1. Framing | [PROJECT.md](context/PROJECT.md) | Reframed cost-awareness prototype; temporary-resolution stance clarified Nov 14, **after** snapshot |
-| 2. Users | [USERS.md](context/USERS.md) | Two September interviews; cost-tracking jobs explicitly labeled **inferences**, added Nov 14 |
-| 3. Features | [FEATURES.md](context/FEATURES.md) | Six Kano classes and HW4/HW5 EARS rows; current scope reconciled Nov 14; old recommendation flows **not shipped** |
-| 4. ADR-001 and the Gate | [Final ADR-001](docs/ADR-001.md), [historical weighted Gate](context/ARCHITECTURE.md#the-gate-hw4-rerun) | HW4 Build 97 vs Buy 73 vs Delegate 62 (weights total 24); [final deployment ADR](docs/ADR-002.md) documents same-origin choice |
-| 5. RAT and Prediction Stake | [EVALS.md](context/EVALS.md#1-rat-statement), [Stake](context/EVALS.md#2-prediction-stake-before-build-october-1-2026-committed-before-any-tool-saw-the-spec) | HW5 source [pre-delegation commit](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/commit/4964e4fa3) (Oct 1, 2026); **copied** into final repo Nov 11/12, not a new pre-final-build prediction |
-| 6. First DDR | [HW5 DDR-001 — bolt.new/Google AI Studio](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/DDR-001.md), [final DDR log](docs/DDR-LOG.md) | Includes delegated files, tool-choice rationale, net **−2 hours**, trust boundary and human verification; original document remains in HW5 |
-| 7. First context audit | [AUDIT.md](docs/AUDIT.md) | **Unfilled at Nov 12 snapshot**; first substantive audit written Nov 14 with verdict and checkable reason for each `context/` file |
-| 8. Sourcing Audit (HW7) | [SOURCING-AUDIT.md](docs/SOURCING-AUDIT.md), [TOOLS.md](context/TOOLS.md) | Pre-evidence weights/Stake, vendor evidence, actual upgrade, local D1 exit test, recorded deployment |
+| Context | Evidence |
+|---|---|
+| Problem and users | [PROJECT](context/PROJECT.md), [USERS](context/USERS.md) |
+| Specification and design | [FEATURES](context/FEATURES.md), [STYLE](context/STYLE.md), [DESIGN](context/DESIGN.md), [STANDARDS](context/STANDARDS.md) |
+| Architecture and sourcing | [ARCHITECTURE](context/ARCHITECTURE.md), [TOOLS](context/TOOLS.md), [Sourcing audit](docs/SOURCING-AUDIT.md) |
+| AI workflow | [SKILLS](context/SKILLS.md), [CLAUDE](context/CLAUDE.md), [AGENTS](context/AGENTS.md) |
+| Evaluation | [EVALS](context/EVALS.md), [code evals](evals/), [metric query](evals/queries/), [observation JSON](docs/feedback-metrics.json) |
+| Decisions | [ADR-001](docs/ADR-001.md), [ADR-002](docs/ADR-002.md), [ADR-003](docs/ADR-003.md), [DECISION-001](docs/DECISION-001.md) |
+| Delegation | [DDR ledger](docs/DDR-LOG.md), [004](docs/DDR-004.md), [005](docs/DDR-005.md), [006](docs/DDR-006.md), [007](docs/DDR-007.md), [008](docs/DDR-008.md), [009](docs/DDR-009.md), [010](docs/DDR-010.md) |
+| Human contribution | [Guided human edit](docs/DDR-006.md), [three observations](docs/FEEDBACK.md), [self-review and Homogenization Check](docs/SELF-REVIEW.md) |
+| Independent review | [Prompt](docs/CLAUDE-REVIEW-PROMPT.md), [evidence](docs/INDEPENDENT-EVIDENCE.md), [full response](docs/CLAUDE-REVIEW-RESPONSE.md), [owner comparison](docs/INDEPENDENT-JUDGMENT.md) |
+| Audits and workflow | [AUDIT](docs/AUDIT.md), [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1), [PR #2](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/2), [root pointer](AGENTS.md), [Copilot pointer](.github/copilot-instructions.md), [audit prompt](.github/prompts/audit.prompt.md), [DDR prompt](.github/prompts/ddr.prompt.md), [PR template](.github/pull_request_template.md) |
+| Deployment and verification | [DEPLOY](docs/DEPLOY.md), [Pages](docs/PAGES-DEPLOYMENT.md), [Dec 11 verification](docs/VERIFICATION-2026-12-11.md), [Dec 13–14 verification](docs/VERIFICATION-2026-12-13.md), [final checklist](docs/FINAL-CHECKLIST.md) |
 
-**Known next-week limitations:** The API currently exposes a shared D1 table without authentication (use only fictional data). The next module calls for a numeric **stop guardrail** in [EVALS.md](context/EVALS.md) and [DECISION-001.md](docs/DECISION-001.md) **committed before any real-user deployment**, and a **tested rollback procedure** documented in [DEPLOY.md](docs/DEPLOY.md) plus a dated [AUDIT.md](docs/AUDIT.md) note. Those additional Module 12 controls are **not yet complete**. Prior deployment was a synthetic-data demonstration, not a claim of real-user readiness.
+## Hours and AI use
 
-## November 14 readiness improvements (post-snapshot)
+Owner's retrospective estimate: planning 1 h, coding 3 h, AI prompting 7 h, troubleshooting 3 h, testing/interviews 1.5 h, documentation/GitHub 2 h; total **17.5 hours** as of December 13. Estimated without AI: 40 hours; difference 22.5 hours, subjective and not measured per task. Later release/reconciliation effort not included unless owner confirms overlap. Claude review approximately 10 minutes, not automatically added. Actual task-specific savings are unknown where not recorded.
 
-The professor's November 17 milestone refers to the **November 12** repo snapshot. These are **subsequent fixes**, not items represented as present in that historical snapshot:
+ChatGPT assisted with most coding, planning, evaluation preparation and documentation; HW5 used bolt.new, AI Studio and Claude Code. The owner conducted observations, manually edited the empty-state total in Codespaces with detailed AI guidance, ran tests and deployment, approved audit verdicts, resolved independent judgment and made final decisions. Claude reviewed a prior pinned candidate with source and stubs, not full independent runtime/browser tests. The audit prompt was used manually as guidance, not via a Copilot slash command. See individual DDRs for timing, crossing and limitations.
 
-- **All context files reconciled:** [the dated first context audit](docs/AUDIT.md) gives a verdict and reason per file. [AGENTS.md](context/AGENTS.md) now documents the real root Worker and Codespaces commands; [CLAUDE.md](context/CLAUDE.md) separates AI instructions from enforceable structures; [DESIGN.md](context/DESIGN.md) is merged into the existing [STYLE.md](context/STYLE.md) authority; [SKILLS.md](context/SKILLS.md) contains evidence-linked project practices.
-- **Module 12 trust boundary:** the [current architecture addendum](context/ARCHITECTURE.md#final-project-addendum--november-14-2026-not-part-of-original-hw4-gate) maps directions of browser → Worker ↔ D1 data, developer deployments, and AI/code review. **No real/private user data is safe in the existing shared D1 API.**
-- **Forward-looking go/no-go rules:** [DECISION-001](docs/DECISION-001.md) and the [EVALS appendix](context/EVALS.md#final-project-verification--prospective-stop-gate-append-only-update-2026-11-14) require zero unauthorized cross-user operations, all core tests passing, zero unresolved high/critical advisories, and a successful disposable restore before any real-user launch. This prospective rule was written **after** the fictional-data demo.
-- **Recovery/runbook:** [DEPLOY.md](docs/DEPLOY.md#rollback-runbook--prepared-november-14-2026-not-yet-rehearsed) describes an explicit Cloudflare Worker rollback decision and a disposable-D1 recovery rehearsal. **No rollback and no remote D1 restore have been tested**; the verified prior exit step was a **local SQL export** only.
-- **Evidence rather than invented research:** [SELF-REVIEW.md](docs/SELF-REVIEW.md) provides critique and documented weaknesses; [FEEDBACK.md](docs/FEEDBACK.md) provides a prospective consent-safe synthetic-data user task protocol, with **zero** new user sessions claimed.
+## Historical provenance and limitations
 
-**Outstanding real checks before claiming real-user readiness:** server-side user authentication and isolation, controlled cross-user negative tests, sandbox D1 import/restore, a deliberate rollback rehearsal on a *separate* Worker, new dated user feedback, and any required final presentation media. None should be claimed as completed unless actually observed. Historical HW5 screenshot/GIF evidence remains linked from the original HW5 repository and is not presented as a new final-project recording.
+The project ports [HW5](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5). The October 1 HW5 RAT/Stake were copied forward, not newly precommitted before final build. The first audit was completed November 14 after the November 12 snapshot; the November 14 real-data decision criteria followed the November 12 fictional demo. Audit 2 was approved during the final window. DDR-006 was written before the guided edit but committed late; its qualification as a hand-built Must-be is for the instructor. No studio feedback supplied. Real-user observations did not establish adoption or authenticated privacy. Historical deployment/runbook evidence remains in DEPLOY and Git history, not a current deployment instruction. Authentication, edit flow, broader expenses, restore and rollback are deferred/unverified. Do not access the historical database to verify this release.
 
-## AI Use
-
-HW5 records its use of Claude Code, bolt.new, and Google AI Studio in the original DDR files. ChatGPT with a GitHub connection was used on November 11, 2026 to transfer and organize the source files, identify a narrower runtime dependency set, review vendor information and create the sourcing audit. The user subsequently ran the copied tests in Codespaces against the local Worker and reported **7 passed, 0 failed**; npm audit returned **0 vulnerabilities** after the Wrangler update. A local D1 export was also verified.
-
-**Verification summary (Nov 12, 2026):** `npm audit` returned 0 vulnerabilities; local API `npm test` reported 7 passed/0 failed; a local D1 database export succeeded; the remote `entries` table exists; Wrangler deployed the final Worker and 3 static assets; the user manually verified live create, reload/persistence, and delete with the monthly total updating. Not yet independently checked: a live renewal-date round trip, remote database export/restore, and new GIF/video demo.
-
-## December 11 final iteration — proposed changes (AI-assisted)
-
-See [DDR-004](docs/DDR-004.md), [DDR-005](docs/DDR-005.md) and the [verification checklist](docs/FINAL-CHECKLIST.md). The branch changes have not been deployed or independently verified. The existing Worker URL above is historical deployment evidence. GitHub Pages must be enabled and its URL tested by the owner before claiming deployment there.
-
-Run `npm test` with Node 22+ for isolated SQLite/DOM-double checks; for real local D1 integration, start the local Worker and run `API=http://127.0.0.1:8787 npm test`. Never direct automated writes to production.
-
-### Complete artifact index
-
-- [PROJECT](context/PROJECT.md)
-- [USERS](context/USERS.md)
-- [STYLE](context/STYLE.md)
-- [STANDARDS](context/STANDARDS.md)
-- [FEATURES](context/FEATURES.md)
-- [ARCHITECTURE](context/ARCHITECTURE.md)
-- [TOOLS](context/TOOLS.md)
-- [SKILLS](context/SKILLS.md)
-- [EVALS](context/EVALS.md)
-- [CLAUDE](context/CLAUDE.md)
-- [AGENTS](context/AGENTS.md)
-- [DESIGN](context/DESIGN.md)
-- [Root agent pointer](AGENTS.md), [Copilot pointer](.github/copilot-instructions.md), [audit prompt](.github/prompts/audit.prompt.md), [DDR prompt](.github/prompts/ddr.prompt.md), [PR template](.github/pull_request_template.md)
-- [ADR-001](docs/ADR-001.md), [ADR-002](docs/ADR-002.md), [DDR log](docs/DDR-LOG.md), [DDR-004](docs/DDR-004.md), [DDR-005](docs/DDR-005.md)
-- [Decision](docs/DECISION-001.md), [Feedback](docs/FEEDBACK.md), [Audit](docs/AUDIT.md), [Deploy](docs/DEPLOY.md), [Self-review](docs/SELF-REVIEW.md)
-- [Evals](evals/), [decision metric query](evals/queries/), [historical HW5 judgment](https://github.com/GiancarloMartinez-Saldana/mgt3745-hw5/blob/main/docs/JUDGMENT.md)
-
-**Hours spent:** approximately 17.5 personal hours, retrospectively estimated by the owner on December 13; see the breakdown below. **AI use:** ChatGPT authored the December 11 branch changes under DDR-004/005; acceptance, real observations, final decisions and personal reflection remain the owner's responsibility.
-
-## December 11 owner-executed verification and release preparation
-
-[Actual verification evidence](docs/VERIFICATION-2026-12-11.md): 24/24 tests passed before and after targeted Wrangler upgrade. Initial audit: 3 high findings; upgraded local checkout: 0 vulnerabilities, Wrangler 4.173.1 / Miniflare 5.20261208.1 / ws 8.23.1. The upgraded lockfile was subsequently committed in `96eef67084a92b8ebdfbdb63113560a5ffcd6dbb`. See the December 13 update below for the subsequent user study. No new production deployment verified.
-
-[Pages release guide](docs/PAGES-DEPLOYMENT.md) (expected URL, not verified) · [Isolation options](docs/ISOLATION-OPTIONS.md) · [Three-user study guide](docs/USER-STUDY-GUIDE.md) · [Kept-human candidate](docs/HUMAN-BUILD-GUIDE.md) · [Independent judgment preparation](docs/INDEPENDENT-JUDGMENT.md) · [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1).
-
-## December 13 owner-reported project time
-
-Retrospective estimate supplied by Giancarlo Martinez-Saldana, not a stopwatch measurement. These categories describe total personal effort to date and are not separate estimates of time saved through delegation.
-
-| Activity | Estimated hours |
-|---|---:|
-| Planning and research | 1 |
-| Development and coding | 3 |
-| AI prompting and delegation | 7 |
-| Troubleshooting | 3 |
-| Testing and interviews | 1.5 |
-| Documentation and GitHub management | 2 |
-| **Total** | **17.5** |
-
-AI prompting/delegation represents 7 of the estimated 17.5 personal hours. The previously reported 75 minutes for DDR-006 are treated as included in these totals, not added again; the owner has not supplied task-by-task attribution. Actual net time savings for DDR-004/005 remain unmeasured. Their prospective savings estimates must not be reported as achieved savings.
-
-
-**December 13 retrospective counterfactual:** Owner estimates approximately 40 hours without AI versus 17.5 personal hours with AI to date: 22.5 estimated hours saved (56.25% reduction relative to 40 hours). This is a subjective whole-project comparison, not measured or allocated savings for individual DDRs, and must not be added to earlier prospective estimates. Further submission work may change the total.
-
-## Current candidate — December 13, 2026
-
-**Owner decision: ITERATE the fictional prototype; STOP real-data production release.** [Decision and reversal gates](docs/DECISION-001.md). The current source is a classroom prototype, not a private financial service. The historical deployed Worker is not proof that the newest candidate is deployed. [Pages release guide](docs/PAGES-DEPLOYMENT.md) describes the unverified Pages setup. Do not submit actual data to either public endpoint.
-
-- [DDR-006 guided human implementation and visual evidence](docs/DDR-006.md): zero total after final deletion, 24/24 owner-reported local tests; prior DDR commit timing and exact AI guidance disclosed.
-- [Three observed sessions and executed metric query](docs/FEEDBACK.md): 3/3 correct outcomes, 1/3 unaided, one actual-data incident, STOP. Two sessions predate remediation; exact tested versions and isolation unverified.
-- [Independent judgment](docs/INDEPENDENT-JUDGMENT.md), [DDR-007](docs/DDR-007.md), [Claude response](docs/CLAUDE-REVIEW-RESPONSE.md), [prompt](docs/CLAUDE-REVIEW-PROMPT.md), [evidence supplement](docs/INDEPENDENT-EVIDENCE.md): separate source/stub review, disagreements resolved by owner; not a full independent runtime test.
-- [DDR-008](docs/DDR-008.md): owner-authorized bounded corrections; price range $0.01–$10,000, cent precision, next-payment wording, input examples and five new regression tests. Owner executed 29/29 tests and npm audit returned zero vulnerabilities; [verification evidence](docs/VERIFICATION-2026-12-13.md). No new dependencies. December 14: [disposable local D1 integration](docs/VERIFICATION-2026-12-13.md#december-14--disposable-local-d1-integration) also passed 29/29.
-- [Audit 2](docs/AUDIT.md): all 12 verdicts approved by owner December 13; corrections committed. [PR #1](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/1) historical; [PR #2](https://github.com/GiancarloMartinez-Saldana/mgt3745-final-GiancarloMartinez-Saldana/pull/2) merged; local D1 integration passed 29/29 on December 14; dedicated Worker deployed December 14; browser and Pages verification pending.
-- [Personal reflection and Homogenization Check](docs/SELF-REVIEW.md), [delegation ledger](docs/DDR-LOG.md), [final checklist](docs/FINAL-CHECKLIST.md). Estimated 17.5 personal hours and 22.5 counterfactual hours saved; not measured savings. Claude review took approximately ten minutes, not automatically added again.
-- Authentication, edit workflow, broader expenses, verified recovery and rollback remain deferred or unverified. The new implementation is not represented as a passed usability gate. No studio feedback supplied for this audit.
-
-Run `npm ci`, `npm test`, and `npm audit` on the corrected candidate. For real D1 checks use only a disposable local instance, never the public API. Owner approval is required for merge and any classroom deployment.
+[Final readiness checklist](docs/FINAL-CHECKLIST.md). Submit this repository URL, not separate links in Canvas comments.

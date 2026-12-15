@@ -31,7 +31,7 @@ Command: `npm test` (isolated tests, after the owner synchronized the two JS fil
 - API list response not cacheable.
 - Malformed JSON returns readable 400.
 
-Verbatim terminal summary:
+Recorded summary (exact timing not independently recoverable):
 ```text
 ℹ tests 24
 ℹ suites 0
@@ -40,7 +40,6 @@ Verbatim terminal summary:
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 468.163972
 ```
 
 December 12 owner-provided visual verification: [empty](img/DDR-006-empty-dashboard.png), [added](img/DDR-006-subscription-added.png), [deleted](img/DDR-006-subscription-deleted.png), [refresh](img/DDR-006-refresh.gif), [server failure](img/DDR-006-server-failure.png). Source modification commit eb16a9d68b9f8b2bea90043ee553739b78426ffc. Earlier December 11 audit/integration results and historical deployment are separate; no latest production deployment, access-control test, verified restore or rollback is claimed.
@@ -93,3 +92,7 @@ Owner later confirmed all three ultimately identified correct outcomes, without 
 ```
 
 Historical prospective usability threshold: 3/3 unaided; no actual private data or private-data requests without isolation. Recovery gate: successful disposable restore. Security gate: zero unauthorized cross-user operations and zero high/critical advisories. No access-control, restore or rollback evidence is claimed. The exact private database target in the observation sessions is unknown.
+
+## December 14 provenance correction
+
+Removed an exact historical duration because the original transcript was not available for confirmation in this pass. The 24/24 owner-reported count remains supported by prior records. The original reviewer response is preserved unchanged; this correction is not a new independent evaluation.

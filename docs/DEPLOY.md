@@ -118,3 +118,9 @@ Wrangler 4.173.1 reported all three public assets uploaded successfully, `env.DB
 - Actual owner-run deployment transcript, not independent execution by ChatGPT.
 
 Live initial empty state, synthetic save/reload/delete, Pages activation, and current browser smoke verification remain pending. The default tests are isolated, not production tests. No historical database was modified by the supplied commands. No recovery or rollback claimed. Production STOP and prototype ITERATE remain unchanged.
+
+## December 14 current classroom release — supersedes historical commands above
+
+Worker: https://mgt3745-classroom-demo.mgt3745-hw4-giancarlo.workers.dev/
+
+The current root wrangler.toml binds only the dedicated classroom D1, mgt3745-classroom-entries (1f43e92c-ae52-4277-85f7-62f495daef2f). Historical Worker and database commands above are retained as dated evidence, **not instructions to execute now**. Do not access or mutate historical resources. From a clean checkout, use npm ci, npm test, npm audit; initialize a disposable local database with `npx wrangler d1 execute mgt3745-classroom-entries --local --persist-to "$TEST_DB" --file=schema.sql` after setting TEST_DB=$(mktemp -d /tmp/mgt3745-demo.XXXXXX). Start Wrangler local with the same persist path. For an authorized classroom redeploy, verify account and exact config, run tests, then npx wrangler deploy. Schema was already initialized December 14; no migration needed. No runtime secrets required. Authentication credentials stay outside Git. Never execute remote schema commands on historical bindings. Pages setup pending; see [Pages](PAGES-DEPLOYMENT.md). Live browser smoke and recovery/rollback remain unverified. Production STOP unchanged.

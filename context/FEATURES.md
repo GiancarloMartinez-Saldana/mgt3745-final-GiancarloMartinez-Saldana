@@ -182,3 +182,7 @@ re-run live.
 ## December 13 current candidate (DDR-006/008)
 
 The December 11 blank-total statement above is historical. The owner modified the dashboard to show $0.00 after a verified empty read and final deletion; see [DDR-006](../docs/DDR-006.md). Claude reported reproducing the empty result with a stub. DDR-008 adds regression coverage, not yet executed. **U-DDR008-1:** IF a submitted monthly price is not a finite USD number from $0.01 through $10,000 inclusive, with at most two decimal places, THEN THE SYSTEM SHALL reject it and explain the allowed range. **O-DDR008-2:** WHERE a user knows their next payment date, THE SYSTEM SHALL allow them to enter it optionally; otherwise the field may be blank. The interface now labels it Next payment date; the stored column remains renewal_date. F-01/F-05 remain the implemented scope; edit, recommendations and broader expenses remain deferred. No new production verdict is implied.
+
+## December 14 deployment boundary
+
+Current F-01/F-05 classroom implementation uses dedicated D1 (ADR-003); no private-data use. DDR-008 price/date requirements passed local tests; 29/29 including local D1, current classroom deployment confirmed. Final live browser and Pages verification pending. Historical recommendations remain excluded.
